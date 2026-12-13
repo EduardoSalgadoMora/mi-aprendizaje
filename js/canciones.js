@@ -1,6 +1,9 @@
 /* Página de canciones */
 (function () {
-  const { $, $$, esc, toast, videos, abrirModal, abrirAcorde, buscarAcorde, htmlBloqueVideos, activarBloqueVideos, cancionesPropias, irAlAncla } = Guitarra;
+  const { $, $$, esc, toast, videos, abrirModal, abrirAcorde, buscarAcorde, htmlBloqueVideos, activarBloqueVideos, cancionesPropias, irAlAncla, buscarAcordeUke } = Guitarra;
+  // Instrumento de los diagramas y del sonido: guitarra o ukelele (?instrumento=ukelele)
+  let instrumento = new URLSearchParams(location.search).get("instrumento") === "ukelele" ? "ukelele" : "guitarra";
+  const buscar = (id) => (instrumento === "ukelele" ? buscarAcordeUke(id) : buscarAcorde(id));
   let filtro = "todas";
   let texto = "";
 
@@ -33,7 +36,7 @@
       </div>
       ${htmlProgresion(c)}
       <div class="mini-acordes">${acordesDe(c).map((id) => {
-        const a = buscarAcorde(id);
+        const a = buscar(id);
         return a ? `<figure data-acorde="${esc(id)}">${diagramaSVG(a)}<figcaption>${esc(id)}</figcaption></figure>` : "";
       }).join("")}</div>
       ${c.consejo ? `<p style="margin:0;font-size:.95rem;color:var(--suave)">💡 ${esc(c.consejo)}</p>` : ""}
@@ -61,7 +64,7 @@
     const r = RASGUEOS.find((x) => x.id === c.rasgueo) || RASGUEOS[0];
     const secuencia = c.secciones.flatMap((s) => compases(s.acordes));
     const html = `
-      <p style="color:var(--suave);margin-top:-.4rem">${esc(c.artista || "")} · rasgueo «${esc(r.nombre)}» · ${r.tiempos}/4</p>
+      <p style="color:var(--suave);margin-top:-.4rem">${esc(c.artista || "")} · rasgueo «${esc(r.nombre)}» · ${r.tiempos}/4 · ${instrumento === "ukelele" ? "🌺 ukelele" : "🎸 guitarra"}</p>
       <div class="practica-ahora tarjeta" style="margin-bottom:1rem">
         <div class="diag-actual"></div>
         <div>
@@ -75,7 +78,7 @@
         <button class="btn btn-coral btn-play">▶ Empezar</button>
         <input type="range" class="tempo" min="40" max="160" value="${Math.min(c.bpm || 80, 90)}" aria-label="Velocidad">
         <output>${Math.min(c.bpm || 80, 90)} bpm</output>
-        <label style="flex-direction:row;align-items:center;gap:.35rem;font-weight:700"><input type="checkbox" class="con-guitarra" checked> con guitarra</label>
+        <label style="flex-direction:row;align-items:center;gap:.35rem;font-weight:700"><input type="checkbox" class="con-guitarra" checked> con sonido</label>
       </div>
       <p class="aviso" style="margin-top:1rem">Si no llegas a tiempo a los cambios, baja el tempo: la velocidad llega sola. Con la música parada, pulsa un acorde para escucharlo.</p>`;
     let metro = null;
@@ -89,7 +92,7 @@
     secuencia.forEach((comp) => indices.push(comp.map(() => k++)));
     const mostrar = (ci, ai) => {
       const id = secuencia[ci][ai];
-      const a = buscarAcorde(id);
+      const a = buscar(id);
       $(".compas-actual", dlg).textContent = id;
       $(".diag-actual", dlg).innerHTML = a ? diagramaSVG(a) : "";
       const sig = ai + 1 < secuencia[ci].length ? secuencia[ci][ai + 1] : secuencia[(ci + 1) % secuencia.length][0];
@@ -109,7 +112,7 @@
           const comp = secuencia[compas];
           const ai = Math.min(comp.length - 1, Math.floor(i / (pasosPorCompas / comp.length)));
           const ci = compas;
-          if ($(".con-guitarra", dlg).checked) Ritmo.sonarGolpe(lista[i], buscarAcorde(comp[ai]), cuando, i === 0);
+          if ($(".con-guitarra", dlg).checked) Ritmo.sonarGolpe(lista[i], buscar(comp[ai]), cuando, i === 0);
           setTimeout(() => {
             if (!metro) return;
             mostrar(ci, ai);
@@ -126,14 +129,14 @@
     });
     $(".progresion", dlg).addEventListener("click", (e) => {
       const ch = e.target.closest(".acorde-chip");
-      if (ch && !metro) { const a = buscarAcorde(ch.dataset.acorde); if (a) Sonido.rasguear(a); }
+      if (ch && !metro) { const a = buscar(ch.dataset.acorde); if (a) Sonido.rasguear(a); }
     });
   }
 
   /* ----- Eventos ----- */
   $("#lista-canciones").addEventListener("click", (e) => {
     const chip = e.target.closest("[data-acorde]");
-    if (chip) { abrirAcorde(chip.dataset.acorde); return; }
+    if (chip) { abrirAcorde(chip.dataset.acorde, null, instrumento); return; }
     const b = e.target.closest("[data-accion]");
     if (!b) return;
     const c = CANCIONES.find((x) => x.id === b.closest(".cancion").dataset.id);
@@ -151,6 +154,19 @@
   });
   $$("#pestanas .pestana").forEach((b) => b.addEventListener("click", () => { filtro = b.dataset.f; pintar(); }));
   $("#buscar").addEventListener("input", (e) => { texto = e.target.value; pintar(); });
+  function pintarInstrumento() {
+    $$("#instrumento .pestana").forEach((b) => b.classList.toggle("activa", b.dataset.i === instrumento));
+  }
+  $$("#instrumento .pestana").forEach((b) => b.addEventListener("click", () => {
+    instrumento = b.dataset.i;
+    const u = new URL(location.href);
+    if (instrumento === "ukelele") u.searchParams.set("instrumento", "ukelele");
+    else u.searchParams.delete("instrumento");
+    history.replaceState(null, "", u);
+    pintarInstrumento();
+    pintar();
+  }));
+  pintarInstrumento();
 
   // Añadir canción propia
   $("#form-cancion [name=rasgueo]").innerHTML = RASGUEOS.map((r) => `<option value="${r.id}">${esc(r.nombre)}</option>`).join("");

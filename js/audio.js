@@ -3,7 +3,9 @@
    acordes, notas de afinación y metrónomo. Sin archivos de audio.
    ========================================================= */
 (function () {
-  const MIDI_AIRE = [40, 45, 50, 55, 59, 64]; // Mi2 La2 Re3 Sol3 Si3 Mi4
+  const MIDI_AIRE = [40, 45, 50, 55, 59, 64]; // guitarra: Mi2 La2 Re3 Sol3 Si3 Mi4
+  const MIDI_UKE = [67, 60, 64, 69];          // ukelele: Sol4 Do4 Mi4 La4 (el Sol va agudo)
+  const afinacion = (acorde) => acorde.afinacion || (acorde.trastes.length === 4 ? MIDI_UKE : MIDI_AIRE);
   let ctx = null;
   let salida = null;
   const cache = new Map();
@@ -61,9 +63,10 @@
     src.stop(t + duracion);
   }
 
-  // Midi de cada cuerda que suena en un acorde (orden 6 → 1)
+  // Midi de cada cuerda que suena en un acorde (de la cuerda más alta en número a la 1ª)
   function notasAcorde(acorde) {
-    return acorde.trastes.map((t, i) => (t === "x" ? null : MIDI_AIRE[i] + t));
+    const af = afinacion(acorde);
+    return acorde.trastes.map((t, i) => (t === "x" ? null : af[i] + t));
   }
 
   /* direccion: "abajo" (grave → agudo) o "arriba" (agudo → grave) */
@@ -81,10 +84,10 @@
 
   // Una sola cuerda del acorde (para arpegios). cuerda: 1..6
   function pulsarCuerda(acorde, cuerda, cuando) {
-    const i = 6 - cuerda;
+    const i = acorde.trastes.length - cuerda;
     const t = acorde.trastes[i];
-    if (t === "x") return;
-    tocarMidi(MIDI_AIRE[i] + t, cuando, 0.5, 2.2);
+    if (t === undefined || t === "x") return;
+    tocarMidi(afinacion(acorde)[i] + t, cuando, 0.5, 2.2);
   }
 
   // Golpe apagado: ruido corto y seco
@@ -159,7 +162,7 @@
   };
 
   window.Sonido = {
-    MIDI_AIRE, contexto, tocarMidi, rasguear, pulsarCuerda, golpeApagado, click, Metronomo,
+    MIDI_AIRE, MIDI_UKE, contexto, tocarMidi, rasguear, pulsarCuerda, golpeApagado, click, Metronomo,
     tocarCuerdaAlAire: (cuerda) => tocarMidi(MIDI_AIRE[6 - cuerda], 0, 0.6, 3.5)
   };
 })();

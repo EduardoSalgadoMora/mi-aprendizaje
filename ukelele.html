@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ukelele · Mi Guitarra</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="ukelele">
+  <section class="cabecera-pagina">
+    <div class="contenedor">
+      <div class="icono-grande"><img src="img/iconos/ukelele.svg" alt=""></div>
+      <div><h1>Ukelele</h1><p>Cuatro cuerdas, acordes con uno o dos dedos y canciones desde el primer día. Pulsa un acorde para verlo en grande, escucharlo o añadirle vídeos.</p></div>
+    </div>
+  </section>
+
+  <main class="contenedor">
+    <section class="seccion dos-col">
+      <div class="tarjeta" id="afinar-uke">
+        <h2>🎵 Afinar el ukelele</h2>
+        <p>Afinación estándar, de la cuerda de arriba a la de abajo: <b>Sol Do Mi La</b> (G C E A). Ojo: la 4ª cuerda (Sol) suena <b>aguda</b>, más que la 3ª. Por eso el ukelele tiene ese sonido tan alegre. Para recordarlo, canta «Sol-Do-Mi-La» al pulsar las cuerdas una a una (en inglés lo cantan como «My dog has fleas»).</p>
+        <div class="afinador" id="afinador-uke"></div>
+      </div>
+      <div class="tarjeta">
+        <h2>🎸 ¿Vienes de la guitarra?</h2>
+        <p>Las cuatro cuerdas del ukelele son como las cuatro más finas de la guitarra con una cejilla en el traste 5. Así que <b>las mismas formas cambian de nombre</b>:</p>
+        <ul style="margin:0 0 1rem;padding-left:1.2rem;line-height:1.8">
+          <li>La forma del <b>Re</b> de guitarra es <b>Sol</b> en ukelele.</li>
+          <li>La forma del <b>La</b> de guitarra es <b>Re</b> en ukelele.</li>
+          <li>La forma del <b>Mi menor</b> de guitarra es <b>La menor</b> en ukelele.</li>
+        </ul>
+        <p style="margin:0">Los <a href="rasgueos.html">rasgueos</a> son los mismos: en ukelele se suelen hacer con el índice, sin púa.</p>
+      </div>
+    </section>
+
+    <section class="seccion" id="acordes-uke">
+      <header><div><h2>Acordes de ukelele</h2><p>Cuerdas de izquierda a derecha: 4ª (Sol) · 3ª (Do) · 2ª (Mi) · 1ª (La). La de la izquierda es la que queda arriba al tocar.</p></div></header>
+      <div class="pestanas" id="pestanas"></div>
+      <div class="leyenda">
+        <span><i style="background:var(--tinta);color:#fff">1</i> dedo que pisa</span>
+        <span><i style="background:var(--coral);color:#fff">1</i> nota que da nombre</span>
+        <span><i style="border:2px solid var(--verde)"></i> cuerda al aire</span>
+      </div>
+      <div id="lista-uke"></div>
+    </section>
+
+    <section class="seccion" id="canciones-ukelele">
+      <header><div><h2>Canciones para ukelele</h2><p>Canciones de la web que puedes tocar con estos acordes. «Practicar» las toca sonando a ukelele.</p></div></header>
+      <div class="rejilla rejilla-2" id="canciones-uke"></div>
+    </section>
+
+    <section class="seccion tarjeta" id="videos-uke"></section>
+  </main>
+  <script src="data/acordes.js"></script>
+  <script src="data/rasgueos.js"></script>
+  <script src="data/canciones.js"></script>
+  <script src="data/videos.js"></script>
+  <script src="data/plan.js"></script>
+  <script src="data/ukelele.js"></script>
+  <script src="js/diagrama.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ritmo.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/ukelele.js"></script>
+</body>
+</html>

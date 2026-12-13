@@ -134,12 +134,14 @@
   // Nombre legible de aquello a lo que va asociado un vídeo
   function nombreRef(tipo, ref) {
     if (tipo === "acorde") { const a = buscarAcorde(ref); return a ? `Acorde ${a.id} · ${a.nombre}` : `Acorde ${ref}`; }
+    if (tipo === "ukelele") { const a = buscarAcordeUke(ref); return a ? `Ukelele ${a.id} · ${a.nombre}` : ref ? `Ukelele ${ref}` : "Ukelele"; }
     if (tipo === "rasgueo") { const r = (window.RASGUEOS || []).find((x) => x.id === ref); return r ? `Rasgueo · ${r.nombre}` : `Rasgueo ${ref}`; }
     if (tipo === "cancion") { const c = (window.CANCIONES || []).find((x) => x.id === ref); return c ? `Canción · ${c.titulo}` : `Canción ${ref}`; }
     return "Vídeo suelto";
   }
   function enlaceRef(tipo, ref) {
     if (tipo === "acorde") return `acordes.html#${encodeURIComponent(ref)}`;
+    if (tipo === "ukelele") return ref ? `ukelele.html#uke-${encodeURIComponent(ref)}` : "ukelele.html";
     if (tipo === "rasgueo") return `rasgueos.html#${encodeURIComponent(ref)}`;
     if (tipo === "cancion") return `canciones.html#${encodeURIComponent(ref)}`;
     return null;
@@ -176,7 +178,7 @@
   function htmlTarjetaVideo(v, opciones = {}) {
     const enlace = enlaceRef(v.tipo, v.ref);
     const asociado = opciones.sinAsociado ? "" :
-      `<span class="etiqueta ${v.tipo === "acorde" ? "ambar" : v.tipo === "rasgueo" ? "verde" : v.tipo === "cancion" ? "coral" : ""}">${
+      `<span class="etiqueta ${v.tipo === "acorde" ? "ambar" : v.tipo === "ukelele" ? "morado" : v.tipo === "rasgueo" ? "verde" : v.tipo === "cancion" ? "coral" : ""}">${
         enlace ? `<a href="${enlace}" style="color:inherit;text-decoration:none">${esc(nombreRef(v.tipo, v.ref))}</a>` : esc(nombreRef(v.tipo, v.ref))}</span>`;
     return `<article class="tarjeta video" data-clave="${esc(v.clave)}">
       ${htmlReproductor(v)}
@@ -217,7 +219,8 @@
         <label>Asociar a
           <select name="tipo">
             <option value="suelto">Suelto (sin asociar)</option>
-            <option value="acorde">Un acorde</option>
+            <option value="acorde">Un acorde de guitarra</option>
+            <option value="ukelele">Ukelele (un acorde o general)</option>
             <option value="rasgueo">Un rasgueo</option>
             <option value="cancion">Una canción</option>
           </select>
@@ -231,6 +234,7 @@
 
   function opcionesRef(tipo) {
     if (tipo === "acorde") return (window.ACORDES || []).map((a) => [a.id, `${a.id} · ${a.nombre}`]);
+    if (tipo === "ukelele") return [["", "General (sin acorde concreto)"], ...(window.ACORDES_UKE || []).map((a) => [a.id, `${a.id} · ${a.nombre}`])];
     if (tipo === "rasgueo") return (window.RASGUEOS || []).map((r) => [r.id, r.nombre]);
     if (tipo === "cancion") return (window.CANCIONES || []).map((c) => [c.id, `${c.titulo} (${c.artista})`]);
     return [];
@@ -321,12 +325,19 @@
   function buscarAcorde(id) {
     return (window.ACORDES || []).find((a) => a.id === id);
   }
+  function buscarAcordeUke(id) {
+    return (window.ACORDES_UKE || []).find((a) => a.id === id);
+  }
 
-  function abrirAcorde(id, alCerrar) {
-    const a = buscarAcorde(id);
-    if (!a) { toast(`El acorde ${id} no está en data/acordes.js`); return; }
-    const nivel = (window.NIVELES_ACORDES || []).find((n) => n.id === a.nivel);
-    const cuerdas = a.trastes.map((t, i) => `<b>${6 - i}ª</b> ${t === "x" ? "no se toca" : t === 0 ? "al aire" : `traste ${t}${a.dedos[i] ? ` · dedo ${a.dedos[i]}` : ""}`}`).join("<br>");
+  /* instrumento: "guitarra" (por defecto) o "ukelele" */
+  function abrirAcorde(id, alCerrar, instrumento = "guitarra") {
+    const uke = instrumento === "ukelele";
+    const a = uke ? buscarAcordeUke(id) : buscarAcorde(id);
+    if (!a) { toast(`El acorde ${id} no está en ${uke ? "data/ukelele.js" : "data/acordes.js"}`); return; }
+    const nivel = (uke ? window.NIVELES_UKE || [] : window.NIVELES_ACORDES || []).find((n) => n.id === a.nivel);
+    const claveDominado = uke ? "uke:" + a.id : a.id;
+    const n = a.trastes.length;
+    const cuerdas = a.trastes.map((t, i) => `<b>${n - i}ª</b> ${t === "x" ? "no se toca" : t === 0 ? "al aire" : `traste ${t}${a.dedos[i] ? ` · dedo ${a.dedos[i]}` : ""}`}`).join("<br>");
     const html = `<div class="detalle-acorde">
         <div>${diagramaSVG(a, { notas: true })}</div>
         <div>
@@ -336,18 +347,18 @@
           <div class="botones">
             <button class="btn btn-ambar" data-escuchar="abajo">🔊 Escuchar</button>
             <button class="btn btn-suave" data-escuchar="lento">Cuerda a cuerda</button>
-            <button class="btn ${dominados.tiene(a.id) ? "btn-verde" : "btn-suave"}" data-dominar>${dominados.tiene(a.id) ? "✓ Lo domino" : "Marcar como dominado"}</button>
+            <button class="btn ${dominados.tiene(claveDominado) ? "btn-verde" : "btn-suave"}" data-dominar>${dominados.tiene(claveDominado) ? "✓ Lo domino" : "Marcar como dominado"}</button>
           </div>
         </div>
       </div>
-      ${htmlBloqueVideos("acorde", a.id)}`;
-    const dlg = abrirModal(`${esc(a.id)} <small style="font-weight:400;color:var(--suave);font-size:.6em">${esc(a.nombre)}</small>`, html, alCerrar);
+      ${htmlBloqueVideos(uke ? "ukelele" : "acorde", a.id)}`;
+    const dlg = abrirModal(`${uke ? "🌺 " : ""}${esc(a.id)} <small style="font-weight:400;color:var(--suave);font-size:.6em">${esc(a.nombre)}${uke ? " · ukelele" : ""}</small>`, html, alCerrar);
     $$("[data-escuchar]", dlg).forEach((b) => b.addEventListener("click", () => {
       if (b.dataset.escuchar === "lento") Sonido.rasguear(a, { separacion: 0.45, volumen: 0.45, duracion: 3 });
       else Sonido.rasguear(a);
     }));
     $("[data-dominar]", dlg).addEventListener("click", (e) => {
-      const si = dominados.alternar(a.id);
+      const si = dominados.alternar(claveDominado);
       e.currentTarget.className = "btn " + (si ? "btn-verde" : "btn-suave");
       e.currentTarget.textContent = si ? "✓ Lo domino" : "Marcar como dominado";
       toast(si ? `¡${a.id} dominado! 🎉` : `${a.id} vuelve a la lista de práctica`);
@@ -361,6 +372,7 @@
     ["acordes.html", "Acordes", "acordes"],
     ["rasgueos.html", "Rasgueos", "rasgueos"],
     ["canciones.html", "Canciones", "canciones"],
+    ["ukelele.html", "Ukelele", "ukelele"],
     ["videos.html", "Vídeos", "videos"],
     ["practica.html", "Práctica", "practica"],
     ["notas.html", "Notas", "notas"]
@@ -422,6 +434,6 @@
   window.Guitarra = {
     $, $$, esc, toast, hoyISO, almacen, dominados, registro, videos, cancionesPropias,
     idYouTube, inicioYouTube, htmlReproductor, htmlTarjetaVideo, htmlFormVideo, activarFormVideo,
-    htmlBloqueVideos, activarBloqueVideos, nombreRef, abrirModal, buscarAcorde, abrirAcorde, irAlAncla, htmlTarea
+    htmlBloqueVideos, activarBloqueVideos, nombreRef, abrirModal, buscarAcorde, abrirAcorde, irAlAncla, htmlTarea, buscarAcordeUke
   };
 })();

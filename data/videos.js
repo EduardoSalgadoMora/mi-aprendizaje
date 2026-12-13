@@ -12,7 +12,7 @@
 
       { url: "https://www.youtube.com/watch?v=XXXXXXXXXXX",
         titulo: "Cómo hacer el acorde de Do",
-        tipo: "acorde",        // "acorde" | "rasgueo" | "cancion" | "suelto"
+        tipo: "acorde",        // "acorde" | "ukelele" | "rasgueo" | "cancion" | "suelto"
         ref: "C",              // id del acorde, rasgueo o canción (vacío si es suelto)
         nota: "Mirar a partir del minuto 2" },
 

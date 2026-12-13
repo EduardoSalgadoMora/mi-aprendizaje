@@ -31,7 +31,7 @@
   function cuerdaBajo(acorde) {
     if (acorde.raiz) return acorde.raiz;
     const i = acorde.trastes.findIndex((t) => t !== "x");
-    return 6 - i;
+    return acorde.trastes.length - i;
   }
 
   function sonarGolpe(g, acorde, cuando, acento) {
