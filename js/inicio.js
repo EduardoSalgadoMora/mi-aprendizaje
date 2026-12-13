@@ -1,39 +1,33 @@
-/* Página de inicio */
+/* Portada: Mi aprendizaje (música y circo) */
 (function () {
-  const { $, esc, almacen, dominados, registro, videos, hoyISO, irAlAncla } = Guitarra;
+  const { $, esc, dominados, registro, videos, hoyISO } = Guitarra;
+  const D = window.DISCIPLINAS || [];
+  const trucosOk = (d) => d.trucos.filter((t) => dominados.tiene(`${d.id}:${t.id}`)).length;
+  const totalTrucos = D.reduce((n, d) => n + d.trucos.length, 0);
+  const okTrucos = D.reduce((n, d) => n + trucosOk(d), 0);
+  const guitarraOk = ACORDES.filter((a) => dominados.tiene(a.id)).length;
+  const ukeOk = (window.ACORDES_UKE || []).filter((a) => dominados.tiene("uke:" + a.id)).length;
 
-  // Estadísticas
-  const h = almacen.leer("plan", {});
-  const total = PLAN.reduce((n, s) => n + s.tareas.length, 0);
-  const ok = PLAN.reduce((n, s) => n + s.tareas.filter((t) => h[t.id]).length, 0);
   $("#stats").innerHTML = `
     <div class="tarjeta stat"><b>${registro.racha()}</b><span>días seguidos 🔥</span></div>
     <div class="tarjeta stat"><b>${registro.dias()[hoyISO()] || 0}</b><span>minutos hoy</span></div>
-    <div class="tarjeta stat"><b>${dominados.lista().length}</b><span>acordes dominados</span></div>
-    <div class="tarjeta stat"><b>${Math.round((ok / total) * 100)}%</b><span>del plan</span></div>
+    <div class="tarjeta stat"><b>${guitarraOk + ukeOk}</b><span>acordes dominados</span></div>
+    <div class="tarjeta stat"><b>${okTrucos}</b><span>trucos de circo</span></div>
     <div class="tarjeta stat"><b>${videos.todos().length}</b><span>vídeos guardados</span></div>`;
 
-  // Tarea de hoy: la primera pendiente del plan
-  const semana = PLAN.find((s) => s.tareas.some((t) => !h[t.id]));
-  if (semana) {
-    const tareas = semana.tareas.filter((t) => !h[t.id]).slice(0, 3);
-    $("#hoy").innerHTML = `<p style="margin:0 0 .6rem"><b>Semana ${semana.semana}: ${esc(semana.titulo)}.</b> ${esc(semana.objetivo)}</p>
-      <ul class="tareas" style="margin:0">${tareas.map((t) => Guitarra.htmlTarea(t, false, false)).join("")}</ul>`;
-  } else {
-    $("#hoy").innerHTML = `<p>🎉 ¡Has terminado el plan! Repasa canciones y añade las tuyas.</p>`;
-  }
+  const tarjeta = (href, icono, fondo, titulo, texto, ok, total, unidad) => `
+    <a class="tarjeta acceso" href="${href}">
+      <div class="icono ${fondo}"><img src="img/iconos/${icono}.svg" alt=""></div>
+      <h3>${esc(titulo)}</h3><p>${esc(texto)}</p>
+      <div class="barra"><i style="width:${total ? Math.round((ok / total) * 100) : 0}%"></i></div>
+      <small style="font-weight:800;color:var(--suave)">${ok}/${total} ${unidad}</small>
+    </a>`;
 
-  // Diagrama de ejemplo (Do mayor)
-  $("#ejemplo-diagrama").innerHTML = diagramaSVG(Guitarra.buscarAcorde("C"), { notas: true });
+  $("#area-musica").innerHTML =
+    tarjeta("guitarra.html", "guitarra", "fondo-ambar", "Guitarra", "Acordes, rasgueos, canciones, afinador y plan de 8 semanas.", guitarraOk, ACORDES.length, "acordes") +
+    tarjeta("ukelele.html", "ukelele", "fondo-morado", "Ukelele", "Acordes de ukelele con diagramas de 4 cuerdas y sonido.", ukeOk, (window.ACORDES_UKE || []).length, "acordes");
 
-  // Afinador: notas de referencia
-  const CUERDAS = [[6, "E", "Mi grave"], [5, "A", "La"], [4, "D", "Re"], [3, "G", "Sol"], [2, "B", "Si"], [1, "E", "Mi agudo"]];
-  $("#afinador").innerHTML = CUERDAS.map(([n, letra, nombre]) =>
-    `<button class="btn ${n === 6 || n === 1 ? "btn-ambar" : "btn-suave"}" data-cuerda="${n}">${n}ª · ${letra}<small>${nombre}</small></button>`).join("");
-  $("#afinador").addEventListener("click", (e) => {
-    const b = e.target.closest("[data-cuerda]");
-    if (b) Sonido.tocarCuerdaAlAire(+b.dataset.cuerda);
-  });
-
-  irAlAncla();
+  const fondos = ["fondo-coral", "fondo-ambar", "fondo-verde", "fondo-morado", "fondo-coral"];
+  $("#area-circo").innerHTML = D.map((d, i) =>
+    tarjeta(`${d.id}.html`, d.id, fondos[i % fondos.length], d.nombre, d.intro.split(". ")[0] + ".", trucosOk(d), d.trucos.length, "trucos")).join("");
 })();

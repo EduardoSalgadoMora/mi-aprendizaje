@@ -9,7 +9,7 @@
     $("#pestanas").innerHTML =
       `<button class="pestana" data-f="todos">Todos <small>${ACORDES.length}</small></button>` +
       NIVELES.map((n) => `<button class="pestana" data-f="${n.id}">${esc(n.corto)} <small>${cuenta(n.id)}</small></button>`).join("") +
-      `<button class="pestana" data-f="dominados">✓ Dominados <small>${dominados.lista().length}</small></button>`;
+      `<button class="pestana" data-f="dominados">✓ Dominados <small>${ACORDES.filter((a) => dominados.tiene(a.id)).length}</small></button>`;
     $("#pestanas").querySelectorAll(".pestana").forEach((b) => {
       b.classList.toggle("activa", b.dataset.f === filtro);
       b.onclick = () => { filtro = b.dataset.f; pintar(); };

@@ -1,15 +1,19 @@
-# Mi Guitarra
+# Mi aprendizaje
 
-Web para aprender guitarra. Se abre con doble clic en `index.html`: no necesita servidor ni instalar nada.
+Web para aprender música (guitarra y ukelele) y circo (bolas, mazas, aros, contact ball y monociclo). Se abre con doble clic en `index.html`: no necesita servidor ni instalar nada.
 
 ## Carpetas
 
 ```
-index.html      Inicio: afinar, partes de la guitarra, cómo leer un diagrama
+index.html      Inicio: progreso de todas las disciplinas
+guitarra.html   Guitarra: hoy toca, afinar, partes de la guitarra, cómo leer un diagrama
 acordes.html    Acordes por niveles (con sonido, «lo domino» y vídeos)
 rasgueos.html   Rasgueos y arpegios con metrónomo
 canciones.html  Canciones de práctica, modo práctica y canciones propias (guitarra o ukelele)
 ukelele.html    Ukelele: afinación, acordes de 4 cuerdas, canciones y vídeos
+circo.html      Circo: resumen de disciplinas y qué es el siteswap
+bolas.html, mazas.html, aros.html, contact.html, monociclo.html
+                Trucos por niveles con pasos, animación (siteswap), «lo domino» y vídeos
 videos.html     Videoteca de YouTube
 practica.html   Plan de 8 semanas, cronómetro, calendario, cambios de un minuto, metrónomo
 notas.html      Notas personales y copia de seguridad
@@ -22,7 +26,8 @@ data/           Contenido que puedes editar con el Bloc de notas:
   rasgueos.js   Patrones de rasgueo
   canciones.js  Canciones de práctica
   videos.js     Vídeos fijos de YouTube
-  plan.js       Plan de práctica
+  plan.js       Plan de práctica de guitarra
+  circo.js      Disciplinas de circo, niveles y trucos
 img/            Logo, ilustraciones e iconos (SVG)
 ```
 
@@ -31,7 +36,7 @@ img/            Logo, ilustraciones e iconos (SVG)
 - **Desde la web**: página *Vídeos* (o el botón *Vídeos* de un acorde, rasgueo o canción). Pega el enlace y guarda. Queda en este navegador.
 - **Fijos**: en *Vídeos* pulsa «Copiar para videos.js» y pégalo dentro de `window.VIDEOS_FIJOS = [ ... ]` en `data/videos.js`. También puedes escribirlos a mano siguiendo el modelo del propio archivo.
 
-Cada vídeo lleva `tipo` (`acorde`, `ukelele`, `rasgueo`, `cancion` o `suelto`) y `ref` (el `id` del acorde, rasgueo o canción).
+Cada vídeo lleva `tipo` (`acorde`, `ukelele`, `rasgueo`, `cancion`, `truco` o `suelto`) y `ref` (el `id` del acorde, rasgueo o canción; en circo `disciplina:truco`, p. ej. `bolas:cascada-3`, o `bolas:` para vídeos generales de bolas).
 
 ## Tus datos
 

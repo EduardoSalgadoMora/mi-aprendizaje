@@ -8,8 +8,8 @@
 window.PLAN = [
   { semana: 1, titulo: "Primer contacto", objetivo: "Afinar, sujetar la guitarra y sacar tus dos primeros acordes.",
     tareas: [
-      { id: "s1-afinar", texto: "Afina la guitarra con los tonos de referencia o una app", min: 5, enlace: "index.html#afinar" },
-      { id: "s1-partes", texto: "Aprende las partes de la guitarra y cómo se leen los diagramas", min: 5, enlace: "index.html#partes" },
+      { id: "s1-afinar", texto: "Afina la guitarra con los tonos de referencia o una app", min: 5, enlace: "guitarra.html#afinar" },
+      { id: "s1-partes", texto: "Aprende las partes de la guitarra y cómo se leen los diagramas", min: 5, enlace: "guitarra.html#partes" },
       { id: "s1-em", texto: "Mi menor (Em): que suenen las 6 cuerdas limpias", min: 5, enlace: "acordes.html#Em" },
       { id: "s1-em7", texto: "Mi menor séptima (Em7) y alternar Em ↔ Em7", min: 5, enlace: "acordes.html#Em7" },
       { id: "s1-negras", texto: "Rasgueo «Cuatro abajo» con metrónomo a 60", min: 5, enlace: "rasgueos.html#negras" }

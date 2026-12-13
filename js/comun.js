@@ -134,6 +134,11 @@
   // Nombre legible de aquello a lo que va asociado un vídeo
   function nombreRef(tipo, ref) {
     if (tipo === "acorde") { const a = buscarAcorde(ref); return a ? `Acorde ${a.id} · ${a.nombre}` : `Acorde ${ref}`; }
+    if (tipo === "truco") {
+      const [d, t] = buscarTruco(ref);
+      if (!d) return `Circo ${ref}`;
+      return t ? `${d.nombre} · ${t.nombre}` : `${d.nombre} (general)`;
+    }
     if (tipo === "ukelele") { const a = buscarAcordeUke(ref); return a ? `Ukelele ${a.id} · ${a.nombre}` : ref ? `Ukelele ${ref}` : "Ukelele"; }
     if (tipo === "rasgueo") { const r = (window.RASGUEOS || []).find((x) => x.id === ref); return r ? `Rasgueo · ${r.nombre}` : `Rasgueo ${ref}`; }
     if (tipo === "cancion") { const c = (window.CANCIONES || []).find((x) => x.id === ref); return c ? `Canción · ${c.titulo}` : `Canción ${ref}`; }
@@ -142,6 +147,7 @@
   function enlaceRef(tipo, ref) {
     if (tipo === "acorde") return `acordes.html#${encodeURIComponent(ref)}`;
     if (tipo === "ukelele") return ref ? `ukelele.html#uke-${encodeURIComponent(ref)}` : "ukelele.html";
+    if (tipo === "truco") { const [d, t] = buscarTruco(ref); return d ? `${d.id}.html${t ? "#" + encodeURIComponent(t.id) : ""}` : null; }
     if (tipo === "rasgueo") return `rasgueos.html#${encodeURIComponent(ref)}`;
     if (tipo === "cancion") return `canciones.html#${encodeURIComponent(ref)}`;
     return null;
@@ -178,7 +184,7 @@
   function htmlTarjetaVideo(v, opciones = {}) {
     const enlace = enlaceRef(v.tipo, v.ref);
     const asociado = opciones.sinAsociado ? "" :
-      `<span class="etiqueta ${v.tipo === "acorde" ? "ambar" : v.tipo === "ukelele" ? "morado" : v.tipo === "rasgueo" ? "verde" : v.tipo === "cancion" ? "coral" : ""}">${
+      `<span class="etiqueta ${v.tipo === "acorde" ? "ambar" : v.tipo === "ukelele" ? "morado" : v.tipo === "truco" ? "verde" : v.tipo === "rasgueo" ? "verde" : v.tipo === "cancion" ? "coral" : ""}">${
         enlace ? `<a href="${enlace}" style="color:inherit;text-decoration:none">${esc(nombreRef(v.tipo, v.ref))}</a>` : esc(nombreRef(v.tipo, v.ref))}</span>`;
     return `<article class="tarjeta video" data-clave="${esc(v.clave)}">
       ${htmlReproductor(v)}
@@ -221,6 +227,7 @@
             <option value="suelto">Suelto (sin asociar)</option>
             <option value="acorde">Un acorde de guitarra</option>
             <option value="ukelele">Ukelele (un acorde o general)</option>
+            <option value="truco">Circo: malabares, contact o monociclo</option>
             <option value="rasgueo">Un rasgueo</option>
             <option value="cancion">Una canción</option>
           </select>
@@ -234,6 +241,7 @@
 
   function opcionesRef(tipo) {
     if (tipo === "acorde") return (window.ACORDES || []).map((a) => [a.id, `${a.id} · ${a.nombre}`]);
+    if (tipo === "truco") return (window.DISCIPLINAS || []).flatMap((d) => [[`${d.id}:`, `${d.nombre} (general)`], ...d.trucos.map((t) => [`${d.id}:${t.id}`, `${d.nombre} · ${t.nombre}`])]);
     if (tipo === "ukelele") return [["", "General (sin acorde concreto)"], ...(window.ACORDES_UKE || []).map((a) => [a.id, `${a.id} · ${a.nombre}`])];
     if (tipo === "rasgueo") return (window.RASGUEOS || []).map((r) => [r.id, r.nombre]);
     if (tipo === "cancion") return (window.CANCIONES || []).map((c) => [c.id, `${c.titulo} (${c.artista})`]);
@@ -325,6 +333,12 @@
   function buscarAcorde(id) {
     return (window.ACORDES || []).find((a) => a.id === id);
   }
+  // ref de un truco: "bolas:cascada-3" (o "bolas:" para la disciplina en general)
+  function buscarTruco(ref) {
+    const [did, tid] = String(ref || "").split(":");
+    const d = (window.DISCIPLINAS || []).find((x) => x.id === did);
+    return [d, d && tid ? d.trucos.find((t) => t.id === tid) : null];
+  }
   function buscarAcordeUke(id) {
     return (window.ACORDES_UKE || []).find((a) => a.id === id);
   }
@@ -366,32 +380,42 @@
     activarBloqueVideos(dlg);
   }
 
-  /* ---------- Cabecera y pie ---------- */
-  const PAGINAS = [
-    ["index.html", "Inicio", "inicio"],
-    ["acordes.html", "Acordes", "acordes"],
-    ["rasgueos.html", "Rasgueos", "rasgueos"],
-    ["canciones.html", "Canciones", "canciones"],
-    ["ukelele.html", "Ukelele", "ukelele"],
-    ["videos.html", "Vídeos", "videos"],
-    ["practica.html", "Práctica", "practica"],
-    ["notas.html", "Notas", "notas"]
+  /* ---------- Cabecera y pie ----------
+     Menú principal por áreas; las áreas con varias páginas tienen un submenú. */
+  const AREAS = [
+    { id: "inicio", texto: "Inicio", href: "index.html", icono: "inicio", paginas: ["inicio"] },
+    { id: "guitarra", texto: "Guitarra", href: "guitarra.html", icono: "guitarra", paginas: ["guitarra", "acordes", "rasgueos", "canciones"],
+      sub: [["guitarra.html", "Guitarra", "guitarra"], ["acordes.html", "Acordes", "acordes"], ["rasgueos.html", "Rasgueos", "rasgueos"], ["canciones.html", "Canciones", "canciones"]] },
+    { id: "ukelele", texto: "Ukelele", href: "ukelele.html", icono: "ukelele", paginas: ["ukelele"] },
+    { id: "circo", texto: "Circo", href: "circo.html", icono: "circo", paginas: ["circo", "bolas", "mazas", "aros", "contact", "monociclo"],
+      sub: [["circo.html", "Circo", "circo"], ["bolas.html", "Bolas", "bolas"], ["mazas.html", "Mazas", "mazas"], ["aros.html", "Aros", "aros"],
+        ["contact.html", "Contact ball", "contact"], ["monociclo.html", "Monociclo", "monociclo"]] },
+    { id: "videos", texto: "Vídeos", href: "videos.html", icono: "videos", paginas: ["videos"] },
+    { id: "practica", texto: "Práctica", href: "practica.html", icono: "practica", paginas: ["practica"] },
+    { id: "notas", texto: "Notas", href: "notas.html", icono: "notas", paginas: ["notas"] }
   ];
+  function centrarActivo(nav) {
+    const a = nav && nav.querySelector("a.activo");
+    if (a) nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+  }
   function pintarCabecera() {
     const actual = document.body.dataset.pagina;
+    const area = AREAS.find((x) => x.paginas.includes(actual));
     const cab = document.createElement("header");
     cab.className = "cabecera";
     cab.innerHTML = `<div class="contenedor">
-      <a class="marca" href="index.html"><img src="img/logo.svg" alt=""><span>Mi <em>Guitarra</em></span></a>
-      <nav class="nav" aria-label="Secciones">${PAGINAS.map(([href, txt, ico]) =>
-        `<a href="${href}" class="${ico === actual ? "activo" : ""}"><img src="img/iconos/${ico}.svg" alt="">${txt}</a>`).join("")}</nav>
-    </div>`;
+      <a class="marca" href="index.html"><img src="img/logo.svg" alt=""><span>Mi <em>aprendizaje</em></span></a>
+      <nav class="nav" aria-label="Áreas">${AREAS.map((x) =>
+        `<a href="${x.href}" class="${x === area ? "activo" : ""}"><img src="img/iconos/${x.icono}.svg" alt="">${x.texto}</a>`).join("")}</nav>
+    </div>
+    ${area && area.sub ? `<div class="subnav"><nav class="contenedor" aria-label="${area.texto}">${area.sub.map(([href, txt, ico]) =>
+      `<a href="${href}" class="${ico === actual ? "activo" : ""}"><img src="img/iconos/${ico}.svg" alt="">${txt}</a>`).join("")}</nav></div>` : ""}`;
     document.body.prepend(cab);
-    const activo = cab.querySelector(".nav a.activo");
-    if (activo) { const nav = activo.parentElement; nav.scrollLeft = activo.offsetLeft - (nav.clientWidth - activo.offsetWidth) / 2; }
+    centrarActivo(cab.querySelector(".nav"));
+    centrarActivo(cab.querySelector(".subnav nav"));
     const pie = document.createElement("footer");
     pie.className = "pie";
-    pie.innerHTML = `<div class="contenedor">🎸 Mi Guitarra · tus vídeos, notas y progreso se guardan en este navegador ·
+    pie.innerHTML = `<div class="contenedor">✨ Mi aprendizaje · tus vídeos, notas y progreso se guardan en este navegador ·
       <a href="notas.html#copia">copia de seguridad</a></div>`;
     document.body.appendChild(pie);
   }
@@ -434,6 +458,6 @@
   window.Guitarra = {
     $, $$, esc, toast, hoyISO, almacen, dominados, registro, videos, cancionesPropias,
     idYouTube, inicioYouTube, htmlReproductor, htmlTarjetaVideo, htmlFormVideo, activarFormVideo,
-    htmlBloqueVideos, activarBloqueVideos, nombreRef, abrirModal, buscarAcorde, abrirAcorde, irAlAncla, htmlTarea, buscarAcordeUke
+    htmlBloqueVideos, activarBloqueVideos, nombreRef, abrirModal, buscarAcorde, abrirAcorde, irAlAncla, htmlTarea, buscarAcordeUke, buscarTruco
   };
 })();

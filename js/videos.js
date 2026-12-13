@@ -11,7 +11,7 @@
     const todos = videos.todos();
     const cuenta = (t) => todos.filter((v) => v.tipo === t).length;
     const pest = [["todos", "Todos", todos.length], ["acorde", "Acordes", cuenta("acorde")], ["rasgueo", "Rasgueos", cuenta("rasgueo")],
-      ["cancion", "Canciones", cuenta("cancion")], ["ukelele", "Ukelele", cuenta("ukelele")], ["suelto", "Sueltos", cuenta("suelto")]];
+      ["cancion", "Canciones", cuenta("cancion")], ["ukelele", "Ukelele", cuenta("ukelele")], ["truco", "Circo", cuenta("truco")], ["suelto", "Sueltos", cuenta("suelto")]];
     $("#pestanas").innerHTML = pest.map(([f, t, n]) =>
       `<button class="pestana${f === filtro ? " activa" : ""}" data-f="${f}">${t} <small>${n}</small></button>`).join("");
     const q = texto.toLowerCase();
