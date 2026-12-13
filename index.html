@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio · Mi Guitarra</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="inicio">
+  <section class="portada">
+    <div class="contenedor">
+      <div>
+        <h1>Aprende guitarra <em>a tu ritmo</em></h1>
+        <p>Acordes con diagramas que suenan, rasgueos que puedes practicar con metrónomo, canciones para tocar desde la primera semana, tus vídeos de YouTube favoritos y un plan para no perderte.</p>
+        <div class="botones">
+          <a class="btn btn-ambar" href="practica.html">Empezar el plan</a>
+          <a class="btn btn-claro" href="acordes.html" style="color:#fff">Ver acordes</a>
+        </div>
+      </div>
+      <img class="ilustracion" src="img/guitarra.svg" alt="Ilustración de una guitarra acústica">
+    </div>
+  </section>
+
+  <main class="contenedor">
+    <section class="seccion">
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="seccion dos-col">
+      <div class="tarjeta">
+        <h2>🎯 Hoy toca…</h2>
+        <div id="hoy"></div>
+        <div class="botones" style="margin-top:1rem"><a class="btn btn-coral" href="practica.html">Ir a la práctica</a></div>
+      </div>
+      <div class="tarjeta" id="afinar">
+        <h2>🎵 Afinar</h2>
+        <p>Afinación estándar, de la cuerda más gorda a la más fina: <b>Mi La Re Sol Si Mi</b> (E A D G B E). Pulsa una nota, escucha y gira la clavija hasta que tu cuerda suene igual. Para afinar fino, mejor una app afinadora o un afinador de pinza.</p>
+        <div class="afinador" id="afinador"></div>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <header><div><h2>Secciones</h2><p>Todo lo que necesitas, cada cosa en su sitio.</p></div></header>
+      <div class="rejilla rejilla-3">
+        <a class="tarjeta acceso" href="acordes.html"><div class="icono fondo-ambar"><img src="img/iconos/acordes.svg" alt=""></div><h3>Acordes</h3><p>Por niveles: abiertos, menores, séptimas, color, quintas y cejilla. Con sonido.</p></a>
+        <a class="tarjeta acceso" href="rasgueos.html"><div class="icono fondo-coral"><img src="img/iconos/rasgueos.svg" alt=""></div><h3>Rasgueos</h3><p>Patrones con flechas ↓↑ que se iluminan al ritmo del metrónomo.</p></a>
+        <a class="tarjeta acceso" href="canciones.html"><div class="icono fondo-verde"><img src="img/iconos/canciones.svg" alt=""></div><h3>Canciones</h3><p>Progresiones para practicar, modo práctica guiado y tus propias canciones.</p></a>
+        <a class="tarjeta acceso" href="videos.html"><div class="icono fondo-morado"><img src="img/iconos/videos.svg" alt=""></div><h3>Vídeos</h3><p>Pega un enlace de YouTube y asócialo a un acorde, rasgueo o canción.</p></a>
+        <a class="tarjeta acceso" href="practica.html"><div class="icono fondo-ambar"><img src="img/iconos/practica.svg" alt=""></div><h3>Práctica</h3><p>Plan de 8 semanas, cronómetro, calendario, cambios de un minuto y metrónomo.</p></a>
+        <a class="tarjeta acceso" href="notas.html"><div class="icono fondo-coral"><img src="img/iconos/notas.svg" alt=""></div><h3>Notas</h3><p>Tus apuntes personales y la copia de seguridad de todo.</p></a>
+      </div>
+    </section>
+
+    <section class="seccion" id="partes">
+      <header><div><h2>Las partes de la guitarra</h2><p>Para saber de qué hablamos cuando decimos «traste» o «cejuela».</p></div></header>
+      <div class="tarjeta"><img src="img/partes-guitarra.svg" alt="Partes de la guitarra: pala, clavijas, cejuela, mástil, trastes, cuerdas, boca, puente y caja" style="width:100%;max-width:900px;margin:0 auto"></div>
+    </section>
+
+    <section class="seccion dos-col" id="leer-diagrama">
+      <div class="tarjeta">
+        <h2>Cómo leer un diagrama</h2>
+        <ol class="lista-pasos">
+          <li><span>Imagina la guitarra <b>de pie, mirándote</b>: las líneas verticales son las cuerdas. A la izquierda la <b>6ª</b> (Mi grave, la más gorda) y a la derecha la <b>1ª</b> (Mi agudo).</span></li>
+          <li><span>La barra gruesa de arriba es la <b>cejuela</b>. Las líneas horizontales son los <b>trastes</b>. Si en vez de barra hay un número, el diagrama empieza en ese traste.</span></li>
+          <li><span>Los círculos oscuros dicen dónde pisar. El número es el <b>dedo</b>: 1 índice, 2 medio, 3 anular, 4 meñique. El <b style="color:var(--coral)">coral</b> marca la nota que da nombre al acorde.</span></li>
+          <li><span>Encima: <b style="color:var(--verde)">○</b> cuerda al aire (suena sin pisar) y <b style="color:var(--coral)">✕</b> cuerda que no se toca. Una barra larga es una <b>cejilla</b>: el índice pisa varias cuerdas.</span></li>
+          <li><span>Pisa justo detrás del traste (no encima), con la punta de los dedos y los dedos arqueados.</span></li>
+        </ol>
+      </div>
+      <div class="tarjeta" style="text-align:center">
+        <h3>Ejemplo: Do mayor (C)</h3>
+        <div id="ejemplo-diagrama" style="max-width:240px;margin:0 auto"></div>
+        <a class="btn btn-ambar" href="acordes.html#C" style="margin-top:.6rem">Abrir y escuchar</a>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="tarjeta" style="background:var(--tinta);color:#fff;border:0">
+        <h2 style="color:#fff">Cinco consejos para avanzar</h2>
+        <div class="rejilla rejilla-3" style="color:#e6dcef">
+          <p>⏱️ <b style="color:var(--ambar)">Poco y a diario.</b> 15 minutos cada día valen más que dos horas el domingo.</p>
+          <p>🐢 <b style="color:var(--ambar)">Despacio es rápido.</b> Si fallas, baja el metrónomo. La velocidad llega sola.</p>
+          <p>🔁 <b style="color:var(--ambar)">Cambios, cambios, cambios.</b> Saber un acorde no es nada: lo difícil es llegar a tiempo al siguiente.</p>
+          <p>✋ <b style="color:var(--ambar)">Las yemas duelen al principio.</b> Es normal; en dos o tres semanas se endurecen.</p>
+          <p>🎶 <b style="color:var(--ambar)">Toca canciones pronto.</b> Con Em, G, C y D ya tienes repertorio.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/acordes.js"></script>
+  <script src="data/rasgueos.js"></script>
+  <script src="data/canciones.js"></script>
+  <script src="data/videos.js"></script>
+  <script src="data/plan.js"></script>
+  <script src="js/diagrama.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ritmo.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/inicio.js"></script>
+</body>
+</html>

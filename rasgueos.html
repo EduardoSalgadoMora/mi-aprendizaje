@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rasgueos · Mi Guitarra</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="rasgueos">
+  <section class="cabecera-pagina">
+    <div class="contenedor">
+      <div class="icono-grande"><img src="img/iconos/rasgueos.svg" alt=""></div>
+      <div><h1>Rasgueos</h1><p>Elige un patrón, un acorde y una velocidad, y pulsa «Practicar»: las flechas se iluminan al ritmo para que toques a la vez.</p></div>
+    </div>
+  </section>
+  <main class="contenedor">
+    <div class="tarjeta seccion" style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center">
+      <div class="leyenda" style="margin:0">
+        <span><svg width="16" height="26" viewBox="0 0 26 46"><path d="M13 3v36M4 29l9 11 9-11" fill="none" stroke="#221b30" stroke-width="4" stroke-linecap="round"/></svg> abajo (de la 6ª a la 1ª)</span>
+        <span><svg width="16" height="26" viewBox="0 0 26 46"><path d="M13 43V7M4 17l9-11 9 11" fill="none" stroke="#df5b3f" stroke-width="4" stroke-linecap="round"/></svg> arriba (cuerdas finas)</span>
+        <span><svg width="16" height="26" viewBox="0 0 26 46"><circle cx="13" cy="23" r="4" fill="#c9bca8"/></svg> la mano pasa sin tocar</span>
+        <span><svg width="16" height="26" viewBox="0 0 26 46"><path d="M5 15l16 16M21 15L5 31" stroke="#6c4fa3" stroke-width="4" stroke-linecap="round"/></svg> golpe apagado</span>
+        <span><i style="background:var(--madera);color:#fff;width:22px;height:22px">p</i> pulgar · <i style="background:var(--verde);color:#fff;width:22px;height:22px">i</i> índice · m medio · a anular</span>
+      </div>
+      <p style="margin:0;color:var(--suave)">💡 La mano derecha se mueve siempre arriba y abajo, como un péndulo, aunque no toque: así nunca pierdes el ritmo.</p>
+    </div>
+    <div class="rejilla rejilla-2" id="lista-rasgueos"></div>
+  </main>
+
+  <script src="data/acordes.js"></script>
+  <script src="data/rasgueos.js"></script>
+  <script src="data/canciones.js"></script>
+  <script src="data/videos.js"></script>
+  <script src="data/plan.js"></script>
+  <script src="js/diagrama.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ritmo.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/rasgueos.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Práctica · Mi Guitarra</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="practica">
+  <section class="cabecera-pagina">
+    <div class="contenedor">
+      <div class="icono-grande"><img src="img/iconos/practica.svg" alt=""></div>
+      <div><h1>Práctica y progreso</h1><p>Un plan de 8 semanas, tu registro de minutos, el reto de los cambios de un minuto y un metrónomo.</p></div>
+    </div>
+  </section>
+  <main class="contenedor">
+    <section class="seccion">
+      <div class="stats" id="resumen"></div>
+      <div style="display:flex;align-items:center;gap:1rem;margin-top:1rem">
+        <div class="barra grande"><i id="barra-plan" style="width:0"></i></div>
+        <b id="texto-plan" style="white-space:nowrap"></b>
+      </div>
+    </section>
+
+    <section class="seccion dos-col">
+      <div>
+        <header style="margin-bottom:1rem"><h2>📅 Plan de 8 semanas</h2><p style="color:var(--suave);margin:0">Unos 15–20 minutos al día. Marca cada tarea cuando te salga.</p></header>
+        <div id="plan"></div>
+      </div>
+      <div style="display:grid;gap:1.2rem">
+        <div class="tarjeta">
+          <h3>⏱️ Sesión de hoy</h3>
+          <div class="cronometro" id="crono">00:00</div>
+          <div class="botones" style="justify-content:center">
+            <button class="btn btn-coral" id="crono-iniciar">▶ Empezar</button>
+            <button class="btn btn-suave" id="crono-guardar">Guardar minutos</button>
+          </div>
+          <hr class="separador">
+          <p style="margin:0 0 .5rem;font-weight:800">¿Has practicado sin cronómetro? Súmalo:</p>
+          <div class="botones">
+            <button class="btn btn-suave btn-peque" data-sumar="5">+5 min</button>
+            <button class="btn btn-suave btn-peque" data-sumar="10">+10 min</button>
+            <button class="btn btn-suave btn-peque" data-sumar="15">+15 min</button>
+            <button class="btn btn-suave btn-peque" data-sumar="30">+30 min</button>
+          </div>
+        </div>
+        <div class="tarjeta">
+          <h3>🗓️ Últimas 5 semanas</h3>
+          <div class="calendario" id="calendario"></div>
+        </div>
+        <div class="tarjeta">
+          <h3>🎸 Acordes dominados</h3>
+          <div id="niveles"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion dos-col">
+      <div class="tarjeta" id="cambios">
+        <h2>🔁 Cambios de un minuto</h2>
+        <p>Elige dos acordes. Durante 60 segundos, pasa de uno a otro rasgueando una vez en cada uno. Cuenta los cambios y apunta el resultado. Repetido a diario, es el ejercicio que más rápido mejora tu mano izquierda.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:end">
+          <label>Acorde A<select id="cambio-a" style="width:auto"></select></label>
+          <label>Acorde B<select id="cambio-b" style="width:auto"></select></label>
+        </div>
+        <div id="cambio-diagramas" style="display:flex;gap:1rem;align-items:center;justify-content:center;margin:1rem 0"></div>
+        <div class="cronometro" id="cambio-reloj">60</div>
+        <div class="botones" style="justify-content:center;align-items:end">
+          <button class="btn btn-coral" id="cambio-empezar">▶ Empezar 60 s</button>
+          <input type="number" id="cambio-num" min="0" max="200" placeholder="Nº cambios" style="width:130px">
+          <button class="btn btn-verde" id="cambio-guardar">Guardar</button>
+        </div>
+        <hr class="separador">
+        <div id="cambio-marcas"></div>
+      </div>
+      <div class="tarjeta" id="metronomo">
+        <h2>🥁 Metrónomo</h2>
+        <p>Toca con él siempre que puedas. Empieza lento y sube 5 bpm cuando te salga tres veces seguidas sin fallar.</p>
+        <div style="display:flex;gap:.8rem;justify-content:center;margin:1.2rem 0">
+          <span class="metronomo-luz"></span><span class="metronomo-luz"></span><span class="metronomo-luz"></span><span class="metronomo-luz"></span>
+        </div>
+        <div class="controles-tempo">
+          <input type="range" id="metro-bpm" min="40" max="200" value="70" aria-label="Velocidad">
+          <output id="metro-valor">70 bpm</output>
+        </div>
+        <div class="botones" style="margin-top:1rem;align-items:center">
+          <button class="btn btn-coral" id="metro-btn">▶ Iniciar</button>
+          <label style="flex-direction:row;align-items:center;gap:.4rem">Compás
+            <select id="metro-compas" style="width:auto"><option value="4">4/4</option><option value="3">3/4</option><option value="2">2/4</option></select></label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/acordes.js"></script>
+  <script src="data/rasgueos.js"></script>
+  <script src="data/canciones.js"></script>
+  <script src="data/videos.js"></script>
+  <script src="data/plan.js"></script>
+  <script src="js/diagrama.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ritmo.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/practica.js"></script>
+</body>
+</html>

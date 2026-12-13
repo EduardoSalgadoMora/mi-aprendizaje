@@ -1,0 +1,36 @@
+# Mi Guitarra
+
+Web para aprender guitarra. Se abre con doble clic en `index.html`: no necesita servidor ni instalar nada.
+
+## Carpetas
+
+```
+index.html      Inicio: afinar, partes de la guitarra, cómo leer un diagrama
+acordes.html    Acordes por niveles (con sonido, «lo domino» y vídeos)
+rasgueos.html   Rasgueos y arpegios con metrónomo
+canciones.html  Canciones de práctica, modo práctica y canciones propias
+videos.html     Videoteca de YouTube
+practica.html   Plan de 8 semanas, cronómetro, calendario, cambios de un minuto, metrónomo
+notas.html      Notas personales y copia de seguridad
+
+css/estilos.css Todo el diseño
+js/             Código (comun.js = lo compartido; un archivo por página)
+data/           Contenido que puedes editar con el Bloc de notas:
+  acordes.js    Acordes y niveles
+  rasgueos.js   Patrones de rasgueo
+  canciones.js  Canciones de práctica
+  videos.js     Vídeos fijos de YouTube
+  plan.js       Plan de práctica
+img/            Logo, ilustraciones e iconos (SVG)
+```
+
+## Añadir vídeos de YouTube
+
+- **Desde la web**: página *Vídeos* (o el botón *Vídeos* de un acorde, rasgueo o canción). Pega el enlace y guarda. Queda en este navegador.
+- **Fijos**: en *Vídeos* pulsa «Copiar para videos.js» y pégalo dentro de `window.VIDEOS_FIJOS = [ ... ]` en `data/videos.js`. También puedes escribirlos a mano siguiendo el modelo del propio archivo.
+
+Cada vídeo lleva `tipo` (`acorde`, `rasgueo`, `cancion` o `suelto`) y `ref` (el `id` del acorde, rasgueo o canción).
+
+## Tus datos
+
+Notas, vídeos guardados, canciones propias y progreso se guardan en el navegador. Haz de vez en cuando una copia en *Notas → Copia de seguridad*.

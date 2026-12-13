@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notas · Mi Guitarra</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="notas">
+  <section class="cabecera-pagina">
+    <div class="contenedor">
+      <div class="icono-grande"><img src="img/iconos/notas.svg" alt=""></div>
+      <div><h1>Mis notas</h1><p>Apuntes, dudas para clase, canciones que quieres aprender… Se guardan en este navegador.</p></div>
+    </div>
+  </section>
+  <main class="contenedor">
+    <section class="seccion dos-col">
+      <div class="tarjeta">
+        <h2>📝 Nueva nota</h2>
+        <form id="form-nota" class="formulario">
+          <label>Título<input type="text" name="titulo" placeholder="Ej.: Dudas sobre la cejilla"></label>
+          <label>Texto<textarea name="texto" placeholder="Escribe aquí…"></textarea></label>
+          <div class="colores" role="radiogroup" aria-label="Color">
+            <label><input type="radio" name="color" value="ambar" checked><i style="background:var(--ambar)"></i></label>
+            <label><input type="radio" name="color" value="coral"><i style="background:var(--coral)"></i></label>
+            <label><input type="radio" name="color" value="verde"><i style="background:var(--verde)"></i></label>
+            <label><input type="radio" name="color" value="morado"><i style="background:var(--morado)"></i></label>
+          </div>
+          <div class="botones">
+            <button class="btn btn-coral" type="submit" id="btn-guardar-nota">Guardar nota</button>
+            <button class="btn btn-suave oculto" type="button" id="btn-cancelar">Cancelar</button>
+          </div>
+        </form>
+      </div>
+      <div class="tarjeta" id="copia">
+        <h2>💾 Copia de seguridad</h2>
+        <p>Tus notas, vídeos guardados, canciones propias y progreso viven en este navegador. Si borras los datos del navegador o cambias de ordenador, se pierden: descarga una copia de vez en cuando.</p>
+        <div class="botones">
+          <button class="btn btn-verde" id="btn-exportar">⬇ Descargar copia</button>
+          <label class="btn btn-suave" style="flex-direction:row">⬆ Restaurar copia<input type="file" id="archivo-importar" accept=".json,application/json" hidden></label>
+        </div>
+      </div>
+    </section>
+    <section class="seccion">
+      <header><h2>Tus notas</h2><input type="text" id="buscar" class="buscador" placeholder="Buscar en las notas…"></header>
+      <div class="rejilla rejilla-3" id="lista-notas"></div>
+    </section>
+  </main>
+
+  <script src="data/acordes.js"></script>
+  <script src="data/rasgueos.js"></script>
+  <script src="data/canciones.js"></script>
+  <script src="data/videos.js"></script>
+  <script src="data/plan.js"></script>
+  <script src="js/diagrama.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ritmo.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/notas.js"></script>
+</body>
+</html>

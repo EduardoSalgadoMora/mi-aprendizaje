@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canciones · Mi Guitarra</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="canciones">
+  <section class="cabecera-pagina">
+    <div class="contenedor">
+      <div class="icono-grande"><img src="img/iconos/canciones.svg" alt=""></div>
+      <div><h1>Canciones</h1><p>Progresiones de acordes para practicar. Pulsa un acorde para ver su diagrama o «Practicar» para tocar con la progresión iluminada y sonando.</p></div>
+    </div>
+  </section>
+  <main class="contenedor">
+    <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;margin-bottom:1.4rem">
+      <div class="pestanas" id="pestanas" style="margin:0">
+        <button class="pestana activa" data-f="todas">Todas</button>
+        <button class="pestana" data-f="1">★ Fáciles</button>
+        <button class="pestana" data-f="2">★★ Medias</button>
+        <button class="pestana" data-f="3">★★★ Reto</button>
+        <button class="pestana" data-f="mias">Mis canciones</button>
+      </div>
+      <input type="text" id="buscar" class="buscador" placeholder="Buscar canción, artista o acorde…">
+    </div>
+
+    <details class="tarjeta seccion">
+      <summary class="btn btn-ambar">＋ Añadir una canción mía</summary>
+      <form id="form-cancion" class="formulario" style="margin-top:1rem">
+        <div class="fila">
+          <label>Título<input type="text" name="titulo" required></label>
+          <label>Artista<input type="text" name="artista"></label>
+        </div>
+        <label>Acordes <small>Una línea por sección. Separa compases con «|». Puedes poner nombre: «Estribillo: C G | Am F»</small>
+          <textarea name="acordes" required placeholder="Estrofa: G D | Em C&#10;Estribillo: C G | D D"></textarea></label>
+        <div class="fila">
+          <label>Rasgueo<select name="rasgueo"></select></label>
+          <label>Nivel<select name="nivel"><option value="1">★ Fácil</option><option value="2">★★ Medio</option><option value="3">★★★ Reto</option></select></label>
+          <label>Tempo (bpm)<input type="number" name="bpm" min="40" max="200" value="80"></label>
+          <label>Capo <small>(0 = sin capo)</small><input type="number" name="capo" min="0" max="12" value="0"></label>
+        </div>
+        <label>Consejo o nota<input type="text" name="consejo"></label>
+        <div class="botones"><button class="btn btn-coral" type="submit">Guardar canción</button></div>
+      </form>
+    </details>
+
+    <div class="rejilla rejilla-2" id="lista-canciones"></div>
+  </main>
+
+  <script src="data/acordes.js"></script>
+  <script src="data/rasgueos.js"></script>
+  <script src="data/canciones.js"></script>
+  <script src="data/videos.js"></script>
+  <script src="data/plan.js"></script>
+  <script src="js/diagrama.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ritmo.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/canciones.js"></script>
+</body>
+</html>
