@@ -18,7 +18,7 @@
   if (semana) {
     const tareas = semana.tareas.filter((t) => !h[t.id]).slice(0, 3);
     $("#hoy").innerHTML = `<p style="margin:0 0 .6rem"><b>Semana ${semana.semana}: ${esc(semana.titulo)}.</b> ${esc(semana.objetivo)}</p>
-      <ul class="tareas" style="margin:0">${tareas.map((t) => `<li><label style="cursor:default"><span>${esc(t.texto)} ${t.enlace ? `<a href="${t.enlace}">→</a>` : ""}</span><span class="min">${t.min} min</span></label></li>`).join("")}</ul>`;
+      <ul class="tareas" style="margin:0">${tareas.map((t) => Guitarra.htmlTarea(t, false, false)).join("")}</ul>`;
   } else {
     $("#hoy").innerHTML = `<p>🎉 ¡Has terminado el plan! Repasa canciones y añade las tuyas.</p>`;
   }

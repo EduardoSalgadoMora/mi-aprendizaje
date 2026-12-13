@@ -457,11 +457,36 @@ textarea { min-height: 120px; resize: vertical; }
 .barra > i { display: block; height: 100%; background: linear-gradient(90deg, var(--ambar), var(--coral)); border-radius: inherit; transition: width .3s; }
 .barra.grande { height: 16px; flex: 1; }
 .tareas { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .5rem; }
-.tareas li label { flex-direction: row; align-items: flex-start; gap: .7rem; font-weight: 600; font-size: 1rem; cursor: pointer; padding: .55rem .7rem; border-radius: 10px; background: var(--crema); }
-.tareas li label:hover { background: var(--ambar-claro); }
-.tareas input { width: 20px; height: 20px; accent-color: var(--verde); margin-top: .15rem; flex: none; }
-.tareas input:checked + span { text-decoration: line-through; color: var(--suave); }
-.tareas .min { margin-left: auto; font-size: .8rem; font-weight: 800; color: var(--madera); white-space: nowrap; }
+/* Cada tarea: a la izquierda el enlace (entra en la sección), a la derecha la casilla «Hecha» */
+.tarea { display: flex; align-items: stretch; gap: .4rem; }
+.tarea-ir {
+  flex: 1; display: flex; align-items: center; gap: .7rem;
+  padding: .6rem .8rem; border-radius: 10px; background: var(--crema);
+  color: var(--texto); text-decoration: none; font-weight: 600;
+  border: 2px solid transparent; transition: background .15s, border-color .15s;
+}
+a.tarea-ir:hover { background: var(--ambar-claro); border-color: var(--ambar); }
+.tarea-ir .texto { flex: 1; }
+.tarea-ir .ir {
+  flex: none; font-size: .8rem; font-weight: 900; color: #fff; background: var(--coral);
+  padding: .2rem .65rem; border-radius: 999px; white-space: nowrap;
+}
+.tareas .min { font-size: .8rem; font-weight: 800; color: var(--madera); white-space: nowrap; }
+.tarea-check {
+  flex: none; flex-direction: row !important; align-items: center; gap: .4rem;
+  padding: 0 .7rem; border-radius: 10px; background: var(--crema);
+  font-size: .82rem !important; font-weight: 800; color: var(--suave); cursor: pointer;
+  border: 2px solid transparent;
+}
+.tarea-check:hover { border-color: var(--verde); }
+.tarea-check input { width: 20px; height: 20px; accent-color: var(--verde); margin: 0; }
+.tarea.hecha .tarea-ir .texto { text-decoration: line-through; color: var(--suave); }
+.tarea.hecha .tarea-check { background: var(--verde-claro); color: #1d6058; }
+@media (max-width: 600px) { .tarea-ir .min { display: none; } }
+
+/* Sección a la que se llega desde un enlace del plan */
+@keyframes destello { 0%, 100% { box-shadow: var(--sombra); } 30%, 70% { box-shadow: 0 0 0 5px var(--ambar), var(--sombra-fuerte); } }
+.destacado { animation: destello 1.6s ease 2; border-radius: var(--radio); }
 
 .calendario { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
 .calendario .dia { aspect-ratio: 1; border-radius: 6px; background: var(--crema); display: grid; place-items: center; font-size: .7rem; font-weight: 800; color: var(--suave); }

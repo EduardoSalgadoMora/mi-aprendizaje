@@ -34,10 +34,7 @@
           <small style="font-weight:800;color:var(--suave)">${ok}/${s.tareas.length}</small>
         </summary>
         <p style="margin:.6rem 0 0;color:var(--suave)">${esc(s.objetivo)}</p>
-        <ul class="tareas">${s.tareas.map((t) => `<li><label>
-          <input type="checkbox" data-tarea="${t.id}"${h[t.id] ? " checked" : ""}>
-          <span>${esc(t.texto)} ${t.enlace ? `<a href="${t.enlace}" title="Ir">→</a>` : ""}</span>
-          <span class="min">${t.min} min</span></label></li>`).join("")}</ul>
+        <ul class="tareas">${s.tareas.map((t) => Guitarra.htmlTarea(t, !!h[t.id], true)).join("")}</ul>
       </details>`;
     }).join("");
   }

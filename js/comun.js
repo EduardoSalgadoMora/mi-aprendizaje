@@ -388,14 +388,40 @@
   function irAlAncla() {
     if (!location.hash) return;
     const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+    if (!el) return;
+    setTimeout(() => {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      el.classList.add("destacado");
+      setTimeout(() => el.classList.remove("destacado"), 3400);
+    }, 80);
   }
 
-  document.addEventListener("DOMContentLoaded", pintarCabecera);
+  /* Una tarea del plan: el texto entra en la sección; la casilla «Hecha» es aparte */
+  function htmlTarea(t, hecha, conCasilla) {
+    const dentro = `<span class="texto">${esc(t.texto)}</span><span class="min">${t.min} min</span>${t.enlace ? `<span class="ir">Ir ›</span>` : ""}`;
+    return `<li class="tarea${hecha ? " hecha" : ""}">
+      ${t.enlace ? `<a class="tarea-ir" href="${esc(t.enlace)}" title="Ir a esta parte de la web">${dentro}</a>` : `<div class="tarea-ir">${dentro}</div>`}
+      ${conCasilla ? `<label class="tarea-check" title="Márcala cuando ya te salga"><input type="checkbox" data-tarea="${esc(t.id)}"${hecha ? " checked" : ""}>Hecha</label>` : ""}
+    </li>`;
+  }
+
+  // Si vienes desde el plan, un botón para volver a él
+  function botonVolverAlPlan() {
+    if (document.body.dataset.pagina === "practica") return;
+    if (!/practica\.html/.test(document.referrer || "")) return;
+    const b = document.createElement("a");
+    b.href = "practica.html";
+    b.className = "btn btn-ambar";
+    b.style.cssText = "position:fixed;left:1.2rem;bottom:1.2rem;z-index:60;box-shadow:var(--sombra-fuerte)";
+    b.textContent = "← Volver al plan";
+    document.body.appendChild(b);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => { pintarCabecera(); botonVolverAlPlan(); });
 
   window.Guitarra = {
     $, $$, esc, toast, hoyISO, almacen, dominados, registro, videos, cancionesPropias,
     idYouTube, inicioYouTube, htmlReproductor, htmlTarjetaVideo, htmlFormVideo, activarFormVideo,
-    htmlBloqueVideos, activarBloqueVideos, nombreRef, abrirModal, buscarAcorde, abrirAcorde, irAlAncla
+    htmlBloqueVideos, activarBloqueVideos, nombreRef, abrirModal, buscarAcorde, abrirAcorde, irAlAncla, htmlTarea
   };
 })();
