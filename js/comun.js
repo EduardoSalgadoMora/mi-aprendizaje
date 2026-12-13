@@ -64,6 +64,57 @@
       if (i >= 0) l.splice(i, 1); else l.push(id);
       almacen.guardar("dominados", l);
       return i < 0;
+    },
+    poner(id, si) {
+      const l = dominados.lista().filter((x) => x !== id);
+      if (si) l.push(id);
+      almacen.guardar("dominados", l);
+    }
+  };
+
+  /* ---------- Dominio de 0 a 10 (trucos de circo) ----------
+     Con 8 o más cuenta como «dominado». Si un truco estaba marcado como dominado antes
+     de existir la escala, empieza en 10. */
+  const DOMINADO_DESDE = 8;
+  const dominio = {
+    de(id) {
+      const m = almacen.leer("dominio", {});
+      if (id in m) return m[id];
+      return dominados.tiene(id) ? 10 : 0;
+    },
+    poner(id, n) {
+      n = Math.max(0, Math.min(10, Math.round(n)));
+      const m = almacen.leer("dominio", {});
+      m[id] = n;
+      almacen.guardar("dominio", m);
+      dominados.poner(id, n >= DOMINADO_DESDE);
+      return n;
+    },
+    color(n) { return n >= DOMINADO_DESDE ? "var(--verde)" : n >= 5 ? "var(--ambar)" : n > 0 ? "var(--coral)" : "#d8cdbb"; },
+    // barra de 10 segmentos que se puede pulsar
+    html(id, grande) {
+      const n = dominio.de(id);
+      return `<div class="dominio${grande ? " grande" : ""}" data-dominio="${esc(id)}" role="group" aria-label="Dominio de 0 a 10">
+        <span class="dominio-txt">Dominio</span>
+        <span class="dominio-seg">${Array.from({ length: 10 }, (_, i) =>
+          `<button type="button" data-n="${i + 1}" aria-label="${i + 1} de 10" class="${i < n ? "on" : ""}" style="${i < n ? `background:${dominio.color(n)}` : ""}"></button>`).join("")}</span>
+        <b class="dominio-num" style="color:${dominio.color(n)}">${n}<small>/10</small></b>
+      </div>`;
+    },
+    // activa todas las barras dentro de «raiz»; alCambiar(id, n)
+    activar(raiz, alCambiar) {
+      raiz.addEventListener("click", (e) => {
+        const b = e.target.closest(".dominio button");
+        if (!b) return;
+        e.stopPropagation();
+        const caja = b.closest(".dominio");
+        const id = caja.dataset.dominio;
+        let n = +b.dataset.n;
+        if (n === dominio.de(id)) n -= 1; // pulsar el último encendido lo baja uno (así llegas a 0)
+        n = dominio.poner(id, n);
+        caja.outerHTML = dominio.html(id, caja.classList.contains("grande"));
+        if (alCambiar) alCambiar(id, n);
+      });
     }
   };
 
@@ -387,9 +438,9 @@
     { id: "guitarra", texto: "Guitarra", href: "guitarra.html", icono: "guitarra", paginas: ["guitarra", "acordes", "rasgueos", "canciones"],
       sub: [["guitarra.html", "Guitarra", "guitarra"], ["acordes.html", "Acordes", "acordes"], ["rasgueos.html", "Rasgueos", "rasgueos"], ["canciones.html", "Canciones", "canciones"]] },
     { id: "ukelele", texto: "Ukelele", href: "ukelele.html", icono: "ukelele", paginas: ["ukelele"] },
-    { id: "circo", texto: "Circo", href: "circo.html", icono: "circo", paginas: ["circo", "bolas", "mazas", "aros", "contact", "monociclo"],
+    { id: "circo", texto: "Circo", href: "circo.html", icono: "circo", paginas: ["circo", "bolas", "mazas", "aros", "contact", "monociclo", "numero"],
       sub: [["circo.html", "Circo", "circo"], ["bolas.html", "Bolas", "bolas"], ["mazas.html", "Mazas", "mazas"], ["aros.html", "Aros", "aros"],
-        ["contact.html", "Contact ball", "contact"], ["monociclo.html", "Monociclo", "monociclo"]] },
+        ["contact.html", "Contact ball", "contact"], ["monociclo.html", "Monociclo", "monociclo"], ["numero.html", "Mi número", "numero"]] },
     { id: "videos", texto: "Vídeos", href: "videos.html", icono: "videos", paginas: ["videos"] },
     { id: "practica", texto: "Práctica", href: "practica.html", icono: "practica", paginas: ["practica"] },
     { id: "notas", texto: "Notas", href: "notas.html", icono: "notas", paginas: ["notas"] }
@@ -456,7 +507,7 @@
   document.addEventListener("DOMContentLoaded", () => { pintarCabecera(); botonVolverAlPlan(); });
 
   window.Guitarra = {
-    $, $$, esc, toast, hoyISO, almacen, dominados, registro, videos, cancionesPropias,
+    $, $$, esc, toast, hoyISO, almacen, dominados, dominio, registro, videos, cancionesPropias,
     idYouTube, inicioYouTube, htmlReproductor, htmlTarjetaVideo, htmlFormVideo, activarFormVideo,
     htmlBloqueVideos, activarBloqueVideos, nombreRef, abrirModal, buscarAcorde, abrirAcorde, irAlAncla, htmlTarea, buscarAcordeUke, buscarTruco
   };

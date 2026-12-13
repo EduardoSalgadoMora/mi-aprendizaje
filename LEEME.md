@@ -13,7 +13,8 @@ canciones.html  Canciones de práctica, modo práctica y canciones propias (guit
 ukelele.html    Ukelele: afinación, acordes de 4 cuerdas, canciones y vídeos
 circo.html      Circo: resumen de disciplinas y qué es el siteswap
 bolas.html, mazas.html, aros.html, contact.html, monociclo.html
-                Trucos por niveles con pasos, animación (siteswap), «lo domino» y vídeos
+                Trucos por niveles con pasos, animación (siteswap), dominio de 0 a 10 y vídeos
+numero.html     Mi número: monta rutinas por secciones con línea de tiempo, aplausos y modo ensayo
 videos.html     Videoteca de YouTube
 practica.html   Plan de 8 semanas, cronómetro, calendario, cambios de un minuto, metrónomo
 notas.html      Notas personales y copia de seguridad

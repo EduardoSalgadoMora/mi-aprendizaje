@@ -14,7 +14,7 @@
       <div class="tarjeta stat"><b>${registro.racha()}</b><span>días seguidos</span></div>
       <div class="tarjeta stat"><b>${registro.dias()[hoyISO()] || 0}</b><span>minutos hoy</span></div>
       <div class="tarjeta stat"><b>${registro.total()}</b><span>minutos en total</span></div>
-      <div class="tarjeta stat"><b>${dominados.lista().length}/${ACORDES.length}</b><span>acordes dominados</span></div>`;
+      <div class="tarjeta stat"><b>${ACORDES.filter((a) => dominados.tiene(a.id)).length}/${ACORDES.length}</b><span>acordes dominados</span></div>`;
     $("#barra-plan").style.width = pct + "%";
     $("#texto-plan").textContent = `${ok} de ${total} tareas`;
   }

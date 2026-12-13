@@ -1,6 +1,6 @@
 /* Página de una disciplina de circo (bolas, mazas, aros, contact, monociclo) */
 (function () {
-  const { $, $$, esc, toast, dominados, videos, abrirModal, htmlBloqueVideos, activarBloqueVideos, irAlAncla } = Guitarra;
+  const { $, $$, esc, toast, dominados, dominio, videos, abrirModal, htmlBloqueVideos, activarBloqueVideos, irAlAncla } = Guitarra;
   const D = DISCIPLINAS.find((d) => d.id === document.body.dataset.disciplina);
   const clave = (t) => `${D.id}:${t.id}`;
   const animable = D.objeto === "bola" || D.objeto === "maza" || D.objeto === "aro";
@@ -28,14 +28,15 @@
     const ok = D.trucos.filter((t) => dominados.tiene(clave(t))).length;
     $("#progreso").innerHTML = `<div style="display:flex;align-items:center;gap:1rem;margin-bottom:.8rem">
         <b style="font-family:var(--f-titulo);font-size:2rem;color:var(--madera)">${ok}/${total}</b>
-        <span style="color:var(--suave);font-weight:700">trucos dominados</span></div>` +
+        <span style="color:var(--suave);font-weight:700">trucos dominados<br><small>(con ${8} o más de 10) · barras: dominio medio</small></span></div>` +
       D.niveles.map((n) => {
         const l = D.trucos.filter((t) => t.nivel === n.id);
-        const k = l.filter((t) => dominados.tiene(clave(t))).length;
-        return `<div style="display:flex;align-items:center;gap:.8rem;margin-bottom:.5rem">
+        const suma = l.reduce((a, t) => a + dominio.de(clave(t)), 0);
+        const media = l.length ? suma / l.length : 0;
+        return `<div style="display:flex;align-items:center;gap:.8rem;margin-bottom:.5rem" title="Dominio medio ${media.toFixed(1)}/10">
           <span style="width:130px;font-weight:800;font-size:.9rem">${esc(n.nombre)}</span>
-          <div class="barra grande"><i style="width:${Math.round((k / l.length) * 100)}%"></i></div>
-          <small style="font-weight:800;width:36px;text-align:right">${k}/${l.length}</small></div>`;
+          <div class="barra grande"><i style="width:${Math.round(media * 10)}%"></i></div>
+          <small style="font-weight:800;width:42px;text-align:right">${media.toFixed(1)}</small></div>`;
       }).join("");
   }
 
@@ -46,10 +47,11 @@
     return `<article class="tarjeta truco${hecho ? " dominado" : ""}" id="${esc(t.id)}" data-id="${esc(t.id)}" tabindex="0">
       <div style="display:flex;justify-content:space-between;gap:.5rem;align-items:start">
         <h3 style="margin:0">${esc(t.nombre)}</h3>
-        ${hecho ? `<span class="etiqueta verde">✓ Lo domino</span>` : ""}
+        ${hecho ? `<span class="etiqueta verde">✓</span>` : ""}
       </div>
-      <p style="margin:.4rem 0 .6rem;color:var(--suave);font-size:.95rem">${esc(t.descripcion)}</p>
-      <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto">
+      <p style="margin:.4rem 0 .8rem;color:var(--suave);font-size:.95rem;flex:1">${esc(t.descripcion)}</p>
+      ${dominio.html(clave(t))}
+      <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem">
         <span class="etiqueta ambar">${esc((D.niveles.find((n) => n.id === t.nivel) || {}).nombre || t.nivel)}</span>
         ${t.siteswap && animable ? `<span class="etiqueta">▶ animación · ${esc(t.siteswap)}</span>` : ""}
         ${nv ? `<span class="etiqueta coral">🎬 ${nv}</span>` : ""}
@@ -61,7 +63,7 @@
     const cuenta = (id) => D.trucos.filter((t) => t.nivel === id).length;
     $("#pestanas").innerHTML = `<button class="pestana" data-f="todos">Todos <small>${D.trucos.length}</small></button>` +
       D.niveles.map((n) => `<button class="pestana" data-f="${n.id}">${esc(n.nombre)} <small>${cuenta(n.id)}</small></button>`).join("") +
-      `<button class="pestana" data-f="pendientes">Pendientes <small>${D.trucos.filter((t) => !dominados.tiene(clave(t))).length}</small></button>`;
+      `<button class="pestana" data-f="pendientes">Por mejorar <small>${D.trucos.filter((t) => !dominados.tiene(clave(t))).length}</small></button>`;
     $$("#pestanas .pestana").forEach((b) => {
       b.classList.toggle("activa", b.dataset.f === filtro);
       b.onclick = () => { filtro = b.dataset.f; pintar(); };
@@ -105,7 +107,9 @@
           <p style="font-size:1.05rem">${esc(t.descripcion)}</p>
           ${t.pasos ? `<h3>Pasos</h3><ol class="lista-pasos" style="margin-bottom:1rem">${t.pasos.map((p) => `<li><span>${esc(p)}</span></li>`).join("")}</ol>` : ""}
           ${t.consejo ? `<p class="aviso">💡 ${esc(t.consejo)}</p>` : ""}
-          <div class="botones"><button class="btn ${dominados.tiene(clave(t)) ? "btn-verde" : "btn-suave"}" data-dominar>${dominados.tiene(clave(t)) ? "✓ Lo domino" : "Marcar como dominado"}</button></div>
+          <h3 style="margin-bottom:.3rem">¿Cuánto lo dominas?</h3>
+          <p style="margin:0 0 .5rem;color:var(--suave);font-size:.9rem">0 = nada · 10 = totalmente. Con 8 o más cuenta como dominado.</p>
+          ${dominio.html(clave(t), true)}
         </div>
       </div>
       ${htmlBloqueVideos("truco", clave(t))}`;
@@ -120,21 +124,19 @@
       anim.iniciar();
       $$("[data-vel]", dlg).forEach((b) => b.addEventListener("click", () => { anim.op.velocidad = +b.dataset.vel; }));
     }
-    $("[data-dominar]", dlg).addEventListener("click", (e) => {
-      const si = dominados.alternar(clave(t));
-      e.currentTarget.className = "btn " + (si ? "btn-verde" : "btn-suave");
-      e.currentTarget.textContent = si ? "✓ Lo domino" : "Marcar como dominado";
-      toast(si ? `¡${t.nombre} dominado! 🎉` : `${t.nombre} vuelve a pendientes`);
-    });
+    dominio.activar(dlg, (id, n) => { if (n === 10) toast(`¡${t.nombre} al 10! 🎉`); });
     activarBloqueVideos(dlg);
   }
 
+  dominio.activar($("#lista-trucos"), () => pintar());
   $("#lista-trucos").addEventListener("click", (e) => {
+    if (e.target.closest(".dominio")) return;
     const t = e.target.closest(".truco");
     if (t) abrirTruco(t.dataset.id);
   });
   $("#lista-trucos").addEventListener("keydown", (e) => {
     const t = e.target.closest(".truco");
+    if (e.target.closest(".dominio")) return;
     if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abrirTruco(t.dataset.id); }
   });
 
