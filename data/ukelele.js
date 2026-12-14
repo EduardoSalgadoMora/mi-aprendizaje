@@ -77,20 +77,8 @@ window.ACORDES_UKE = [
 
 /* =========================================================
    VILLANCICOS PARA UKELELE
-   Tutoriales de la lista «Villancicos Ukelele Fácil» (Marta Burgos).
-   Para añadir uno: copia una línea y cambia id, título y enlace.
+   Los villancicos son canciones de data/canciones.js con «villancico: true»
+   (ahí están sus acordes y su rasgueo) y su vídeo está en data/videos.js.
    ========================================================= */
 
 window.PLAYLIST_VILLANCICOS = "https://www.youtube.com/playlist?list=PLVGR1bswFZ_lNT46sos4nD28IbGV-yY9N";
-
-window.VILLANCICOS_UKE = [
-  { id: "peces-rio",        titulo: "Los peces en el río",          etiqueta: "Día 1", url: "https://www.youtube.com/watch?v=cfnFzzvEJEA" },
-  { id: "feliz-navidad",    titulo: "Feliz Navidad",                etiqueta: "Día 2", url: "https://www.youtube.com/watch?v=VUUF6Q8z4i0" },
-  { id: "navidad-navidad",  titulo: "Navidad, Navidad",             etiqueta: "Día 3", url: "https://www.youtube.com/watch?v=hS2vhronzOE" },
-  { id: "campana",          titulo: "Campana sobre campana",        etiqueta: "Día 4", url: "https://www.youtube.com/watch?v=Hj01RfK_uT4" },
-  { id: "ande-ande",        titulo: "Ande, ande, ande",             etiqueta: "Día 5", url: "https://www.youtube.com/watch?v=e6Ykl-4R3L4" },
-  { id: "burra-belen",      titulo: "Hacia Belén va una burra",     etiqueta: "Día 6", url: "https://www.youtube.com/watch?v=P1xKK-g21wo" },
-  { id: "noche-paz",        titulo: "Noche de paz",                 etiqueta: "Día 7", url: "https://www.youtube.com/watch?v=LGz7Ex6fdYU" },
-  { id: "happy-xmas",       titulo: "Happy Xmas (John Lennon)",     etiqueta: "Extra", url: "https://www.youtube.com/watch?v=u8bw_ZutuUU" },
-  { id: "chiquirritin",     titulo: "Ay del Chiquirritín",          etiqueta: "Extra", url: "https://www.youtube.com/watch?v=_W2fhxK8d_w" }
-];

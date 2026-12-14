@@ -98,5 +98,81 @@ window.CANCIONES = [
       { nombre: "Subida", acordes: "C F G | Am F | G E7 | Am" },
       { nombre: "Estribillo", acordes: "F | Am | F | C G | C" }
     ],
-    consejo: "Arpegiada queda preciosa. El reto es el Fa: prueba primero con Fmaj7." }
+    consejo: "Arpegiada queda preciosa. El reto es el Fa: prueba primero con Fmaj7." },
+
+  /* ---------- VILLANCICOS (salen en la sección 🎄 de ukelele.html)
+     villancico: true  ·  etiqueta: texto de la pastilla  ·  su vídeo está en data/videos.js
+     Los acordes son una versión fácil: si el vídeo va en otro tono, cámbialos aquí. ---------- */
+
+  { id: "peces-rio", titulo: "Los peces en el río", artista: "Popular", nivel: 1, rasgueo: "apagado", bpm: 100,
+    villancico: true, etiqueta: "Día 1",
+    secciones: [
+      { nombre: "Estrofa", acordes: "Am | E7 | E7 | Am | Am | E7 | E7 | Am" },
+      { nombre: "Estribillo", acordes: "Dm | Am | E7 | Am" }
+    ],
+    consejo: "Solo La menor y Mi séptima en la estrofa. El golpe apagado le da el aire de rumba." },
+
+  { id: "feliz-navidad", titulo: "Feliz Navidad", artista: "José Feliciano", nivel: 1, rasgueo: "folk", bpm: 100,
+    villancico: true, etiqueta: "Día 2",
+    secciones: [
+      { nombre: "Feliz Navidad", acordes: "F | G | C | Am | F | G | C | C" },
+      { nombre: "I wanna wish you", acordes: "F | G | C | Am | F | G | C | C" }
+    ],
+    consejo: "Los cuatro mágicos del ukelele en bucle: F, G, C, Am." },
+
+  { id: "navidad-navidad", titulo: "Navidad, Navidad (Jingle Bells)", artista: "Popular", nivel: 1, rasgueo: "corcheas", bpm: 110,
+    villancico: true, etiqueta: "Día 3",
+    secciones: [
+      { nombre: "Estribillo", acordes: "C | C | C | C7 | F | C | D7 | G7" },
+      { nombre: "Final", acordes: "C | C | C | C7 | F | C | G7 | C" }
+    ],
+    consejo: "Ojo al D7 → G7 del final de la primera vuelta: es el que hace volver al Do." },
+
+  { id: "campana", titulo: "Campana sobre campana", artista: "Popular", nivel: 1, rasgueo: "corcheas", bpm: 100,
+    villancico: true, etiqueta: "Día 4",
+    secciones: [
+      { nombre: "Estrofa", acordes: "Am | E7 | E7 | Am | Am | E7 | E7 | Am" },
+      { nombre: "Belén, campanas de Belén", acordes: "Dm | Am | E7 | Am" }
+    ],
+    consejo: "Como Los peces en el río: Am y E7 te sacan casi toda la canción." },
+
+  { id: "ande-ande", titulo: "Ande, ande, ande (La Marimorena)", artista: "Popular", nivel: 1, rasgueo: "apagado", bpm: 110,
+    villancico: true, etiqueta: "Día 5",
+    secciones: [
+      { nombre: "Estrofa", acordes: "C | F | G7 | C" },
+      { nombre: "Estribillo", acordes: "C | G7 | G7 | C | C | G7 | G7 | C" }
+    ],
+    consejo: "Con el golpe apagado suena a zambomba. Del C al G7 cambian los tres dedos: practícalo despacio." },
+
+  { id: "burra-belen", titulo: "Hacia Belén va una burra", artista: "Popular", nivel: 1, rasgueo: "apagado", bpm: 100,
+    villancico: true, etiqueta: "Día 6",
+    secciones: [
+      { nombre: "Estrofa", acordes: "Am | E7 | E7 | Am" },
+      { nombre: "Estribillo", acordes: "C | G7 | E7 | Am" }
+    ],
+    consejo: "El estribillo pasa por Do y Sol séptima antes de volver al La menor." },
+
+  { id: "noche-paz", titulo: "Noche de paz", artista: "Popular", nivel: 1, rasgueo: "vals", bpm: 80,
+    villancico: true, etiqueta: "Día 7",
+    secciones: [
+      { nombre: "Primera parte", acordes: "C | C | G7 | C | F | C | F | C" },
+      { nombre: "Final", acordes: "G7 | G7 | C | C | G7 | C" }
+    ],
+    consejo: "Va en 3/4 y muy suave. Queda precioso arpegiado." },
+
+  { id: "happy-xmas", titulo: "Happy Xmas (War Is Over)", artista: "John Lennon", nivel: 2, rasgueo: "vals", bpm: 95,
+    villancico: true, etiqueta: "Extra",
+    secciones: [
+      { nombre: "Estrofa", acordes: "C | Dm | G | C | F | G | C | C" },
+      { nombre: "War is over", acordes: "F | G | C | Am | F | G | C | C" }
+    ],
+    consejo: "Ritmo de vals: «1-2-3». El Re menor es el único acorde nuevo." },
+
+  { id: "chiquirritin", titulo: "Ay del Chiquirritín", artista: "Popular", nivel: 1, rasgueo: "vals", bpm: 110,
+    villancico: true, etiqueta: "Extra",
+    secciones: [
+      { nombre: "Estrofa", acordes: "Am | E7 | E7 | Am" },
+      { nombre: "Estribillo", acordes: "Dm | Am | E7 | Am" }
+    ],
+    consejo: "En 3/4 y alegre. Am, Dm y E7: los acordes de casi todos los villancicos en menor." }
 ];
