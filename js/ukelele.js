@@ -1,6 +1,6 @@
 /* Página de ukelele */
 (function () {
-  const { $, $$, esc, dominados, videos, abrirAcorde, buscarAcordeUke, htmlBloqueVideos, activarBloqueVideos } = Guitarra;
+  const { $, $$, esc, dominados, videos, abrirAcorde, buscarAcordeUke, htmlBloqueVideos, activarBloqueVideos, htmlReproductor } = Guitarra;
   const NIVELES = window.NIVELES_UKE;
   const ACORDES = window.ACORDES_UKE;
   const dominado = (id) => dominados.tiene("uke:" + id);
@@ -83,6 +83,31 @@
     if (f) abrir(f.dataset.acorde);
   });
 
+  /* ---------- Villancicos ---------- */
+  const VILLANCICOS = window.VILLANCICOS_UKE || [];
+  const sabido = (id) => dominados.tiene("villancico:" + id);
+  function pintarVillancicos() {
+    $("#playlist-villancicos").href = window.PLAYLIST_VILLANCICOS || "#";
+    $("#lista-villancicos").innerHTML = VILLANCICOS.map((v) => `<article class="tarjeta video villancico${sabido(v.id) ? " dominado" : ""}" id="villancico-${esc(v.id)}">
+        ${htmlReproductor(v)}
+        <div class="cuerpo">
+          <div><span class="etiqueta morado">${esc(v.etiqueta || "Villancico")}</span></div>
+          <h3>${esc(v.titulo)}</h3>
+          <div class="acciones">
+            <button class="btn ${sabido(v.id) ? "btn-verde" : "btn-suave"} btn-peque" data-sabido="${esc(v.id)}">${sabido(v.id) ? "✓ Me lo sé" : "☐ Me lo sé"}</button>
+            <a class="btn btn-suave btn-peque" href="${esc(v.url)}" target="_blank" rel="noopener">Ver en YouTube ↗</a>
+          </div>
+        </div>
+      </article>`).join("");
+  }
+  $("#lista-villancicos").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-sabido]");
+    if (!b) return;
+    const si = dominados.alternar("villancico:" + b.dataset.sabido);
+    Guitarra.toast(si ? "🎄 ¡Villancico aprendido!" : "Desmarcado");
+    pintarVillancicos();
+  });
+
   /* ---------- Vídeos generales de ukelele ---------- */
   function pintarVideos() {
     $("#videos-uke").innerHTML = htmlBloqueVideos("ukelele", "");
@@ -96,6 +121,7 @@
   const ancla = decodeURIComponent(location.hash.slice(1));
   if (NIVELES.some((n) => n.id === ancla)) filtro = ancla;
   pintar();
+  pintarVillancicos();
   pintarVideos();
   Guitarra.irAlAncla();
   if (ancla.startsWith("uke-") && buscarAcordeUke(ancla.slice(4))) setTimeout(() => abrir(ancla.slice(4)), 350);

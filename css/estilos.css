@@ -600,6 +600,7 @@ details > summary.btn::-webkit-details-marker { display: none; }
 .truco { cursor: pointer; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s, border-color .15s; }
 .truco:hover { transform: translateY(-3px); box-shadow: var(--sombra-fuerte); border-color: var(--ambar); }
 .truco.dominado { border-color: var(--verde); }
+.villancico.dominado { border-color: var(--verde); }
 .detalle-truco { display: grid; grid-template-columns: 280px 1fr; gap: 1.5rem; align-items: start; }
 @media (max-width: 680px) { .detalle-truco { grid-template-columns: 1fr; } }
 .consejos-lista { margin: 0; padding-left: 1.2rem; line-height: 1.75; }
