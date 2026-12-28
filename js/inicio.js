@@ -8,6 +8,8 @@
   const guitarraOk = ACORDES.filter((a) => dominados.tiene(a.id)).length;
   const ukeOk = (window.ACORDES_UKE || []).filter((a) => dominados.tiene("uke:" + a.id)).length;
 
+  const pianoOk = CANCIONES_PIANO.filter((c) => dominados.tiene("piano:" + c.id)).length;
+
   $("#stats").innerHTML = `
     <div class="tarjeta stat"><b>${registro.racha()}</b><span>días seguidos 🔥</span></div>
     <div class="tarjeta stat"><b>${registro.dias()[hoyISO()] || 0}</b><span>minutos hoy</span></div>
@@ -25,7 +27,8 @@
 
   $("#area-musica").innerHTML =
     tarjeta("guitarra.html", "guitarra", "fondo-ambar", "Guitarra", "Acordes, rasgueos, canciones, afinador y plan de 8 semanas.", guitarraOk, ACORDES.length, "acordes") +
-    tarjeta("ukelele.html", "ukelele", "fondo-morado", "Ukelele", "Acordes de ukelele con diagramas de 4 cuerdas y sonido.", ukeOk, (window.ACORDES_UKE || []).length, "acordes");
+    tarjeta("ukelele.html", "ukelele", "fondo-morado", "Ukelele", "Acordes de ukelele con diagramas de 4 cuerdas y sonido.", ukeOk, (window.ACORDES_UKE || []).length, "acordes") +
+    tarjeta("piano.html", "piano", "fondo-verde", "Piano", "Canciones con notas de colores, dedos y letra. Con sonido.", pianoOk, CANCIONES_PIANO.length, "canciones");
 
   const fondos = ["fondo-coral", "fondo-ambar", "fondo-verde", "fondo-morado", "fondo-coral"];
   $("#area-circo").innerHTML = D.map((d, i) =>

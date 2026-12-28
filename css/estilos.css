@@ -688,3 +688,72 @@ details > summary.btn::-webkit-details-marker { display: none; }
 .anadir-bloque { align-items: center; }
 .anadir-bloque .btn { align-self: center; }
 .btn-icono.peligro:hover { background: var(--coral-claro); }
+
+/* ---------- Piano ---------- */
+.controles-cancion { display: none; flex-wrap: wrap; gap: .5rem .8rem; align-items: center; }
+#zona-piano.fija { position: sticky; z-index: 20; padding: .8rem 1rem; box-shadow: var(--sombra-fuerte); }
+#zona-piano.fija .controles-cancion { display: flex; }
+#zona-piano.fija .barra-piano { margin-bottom: .6rem; justify-content: space-between; }
+#zona-piano.fija .teclado { height: 112px; }
+#zona-piano.fija .nota-teclado { display: none; }
+.fija .tecla.blanca { padding-bottom: 6px; }
+.fija .tecla[data-dedo]::before { bottom: 34px; }
+.barra-piano { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; margin-bottom: 1rem; }
+.barra-piano .pestanas { margin: 0; }
+.velocidad { flex-direction: row; align-items: center; gap: .5rem; }
+.velocidad input { width: 120px; accent-color: var(--coral); }
+.teclado { position: relative; height: 150px; touch-action: manipulation; user-select: none; }
+.tecla { position: absolute; top: 0; padding: 0; cursor: pointer; border: 1px solid #bdb2a2; border-radius: 0 0 8px 8px; font-family: var(--f-texto); }
+.tecla.blanca { height: 100%; background: #fff; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; }
+.tecla.blanca b { background: var(--c); color: var(--t); border-radius: 7px; min-width: 60%; padding: .1rem .15rem; font-size: clamp(.62rem, 1.7vw, .95rem); font-weight: 900; }
+.tecla.blanca.central { box-shadow: inset 0 4px 0 var(--tinta); }
+.tecla.negra { height: 58%; background: var(--tinta); border-color: var(--tinta); z-index: 2; border-radius: 0 0 6px 6px; }
+.tecla.blanca.on { background: var(--c); }
+.tecla.blanca.on b { background: #fff; color: var(--tinta); }
+.tecla.negra.on { background: var(--morado); }
+.tecla[data-dedo]::before {
+  content: attr(data-dedo); position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%); z-index: 3;
+  width: 1.7rem; height: 1.7rem; line-height: 1.7rem; border-radius: 50%; background: var(--tinta); color: #fff; font-weight: 900; font-size: 1rem; text-align: center;
+}
+.notas-usadas { display: flex; gap: .25rem; flex-wrap: wrap; }
+.notas-usadas i { font-style: normal; font-weight: 900; font-size: .8rem; border-radius: 6px; padding: .05rem .45rem; }
+.hoja { background: #fff; }
+.hoja header { text-align: center; margin-bottom: 1rem; }
+.hoja header h2 { margin: 0; }
+.hoja header p { margin: 0; color: var(--suave); }
+.frases { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 1.6rem 1.2rem; }
+.partitura { width: 100%; height: auto; display: block; }
+.pt-linea { stroke: #7d7588; stroke-width: 1.3; }
+.pt-clave { font-family: "Noto Music", "Segoe UI Symbol", serif; font-size: 48px; fill: #221b30; }
+.pt-compas { font: 900 26px var(--f-texto); fill: #221b30; text-anchor: middle; }
+.pt-llena { fill: #221b30; }
+.pt-hueca { fill: #fff; stroke: #221b30; stroke-width: 2.6; }
+.pt-dedo { font: 700 21px var(--f-texto); fill: #2d3f9e; text-anchor: middle; }
+.pt-circulo { fill: none; stroke: #2d3f9e; stroke-width: 2; }
+.pt-letra { font: 800 15px var(--f-texto); fill: #221b30; text-anchor: middle; }
+.pt-nombre { font: 900 16px var(--f-texto); text-anchor: middle; }
+.pt-guion { font: 900 16px var(--f-texto); fill: #736a7d; text-anchor: middle; }
+.pt-zona { fill: transparent; }
+.pt-nota { cursor: pointer; }
+.pt-nota:hover .pt-zona { fill: rgba(233, 162, 59, .14); }
+.pt-nota.on .pt-zona { fill: rgba(233, 162, 59, .38); }
+@media (min-width: 901px) and (max-width: 1280px) { .cabecera .contenedor { gap: .8rem; } .nav { gap: 0; } .nav a { padding: .5rem .6rem; font-size: .88rem; } .nav a img { width: 17px; height: 17px; } }
+@media (max-width: 600px) { .velocidad input { width: 80px; } #imprimir { display: none; } #zona-piano.fija .teclado { height: 92px; } .teclado { height: 120px; } .hoja { padding: 1rem .6rem; } }
+
+@media print {
+  body[data-pagina="piano"] { background: #fff; }
+  body[data-pagina="piano"] :is(.cabecera, .cabecera-pagina, .pie, #zona-piano, .no-imprimir, .toast) { display: none !important; }
+  body[data-pagina="piano"] .hoja { box-shadow: none; border: 0; padding: 0; }
+  body[data-pagina="piano"] .frases { grid-template-columns: 1fr 1fr; gap: 1.4rem 1rem; }
+  body[data-pagina="piano"] * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .partitura { break-inside: avoid; }
+}
+/* En el móvil, controles del piano en dos filas para dejar sitio a la partitura */
+#zona-piano.fija .pestana { padding: .3rem .7rem; font-size: .85rem; }
+@media (max-width: 600px) {
+  #zona-piano.fija .controles-cancion { display: contents; }
+  #zona-piano.fija .barra-piano { gap: .4rem; }
+  #zona-piano.fija .velocidad { font-size: .8rem; }
+  #zona-piano.fija .velocidad input { width: 56px; }
+  #zona-piano.fija .pestanas { flex-wrap: nowrap; }
+}

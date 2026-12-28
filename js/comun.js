@@ -191,6 +191,7 @@
       return t ? `${d.nombre} · ${t.nombre}` : `${d.nombre} (general)`;
     }
     if (tipo === "ukelele") { const a = buscarAcordeUke(ref); return a ? `Ukelele ${a.id} · ${a.nombre}` : ref ? `Ukelele ${ref}` : "Ukelele"; }
+    if (tipo === "piano") { const c = (window.CANCIONES_PIANO || []).find((x) => x.id === ref); return c ? `Piano · ${c.titulo}` : ref ? `Piano ${ref}` : "Piano"; }
     if (tipo === "rasgueo") { const r = (window.RASGUEOS || []).find((x) => x.id === ref); return r ? `Rasgueo · ${r.nombre}` : `Rasgueo ${ref}`; }
     if (tipo === "cancion") { const c = (window.CANCIONES || []).find((x) => x.id === ref); return c ? `Canción · ${c.titulo}` : `Canción ${ref}`; }
     return "Vídeo suelto";
@@ -199,6 +200,7 @@
     if (tipo === "acorde") return `acordes.html#${encodeURIComponent(ref)}`;
     if (tipo === "ukelele") return ref ? `ukelele.html#uke-${encodeURIComponent(ref)}` : "ukelele.html";
     if (tipo === "truco") { const [d, t] = buscarTruco(ref); return d ? `${d.id}.html${t ? "#" + encodeURIComponent(t.id) : ""}` : null; }
+    if (tipo === "piano") return ref ? `piano.html#${encodeURIComponent(ref)}` : "piano.html";
     if (tipo === "rasgueo") return `rasgueos.html#${encodeURIComponent(ref)}`;
     if (tipo === "cancion") return `canciones.html#${encodeURIComponent(ref)}`;
     return null;
@@ -235,7 +237,7 @@
   function htmlTarjetaVideo(v, opciones = {}) {
     const enlace = enlaceRef(v.tipo, v.ref);
     const asociado = opciones.sinAsociado ? "" :
-      `<span class="etiqueta ${v.tipo === "acorde" ? "ambar" : v.tipo === "ukelele" ? "morado" : v.tipo === "truco" ? "verde" : v.tipo === "rasgueo" ? "verde" : v.tipo === "cancion" ? "coral" : ""}">${
+      `<span class="etiqueta ${v.tipo === "acorde" ? "ambar" : v.tipo === "ukelele" || v.tipo === "piano" ? "morado" : v.tipo === "truco" ? "verde" : v.tipo === "rasgueo" ? "verde" : v.tipo === "cancion" ? "coral" : ""}">${
         enlace ? `<a href="${enlace}" style="color:inherit;text-decoration:none">${esc(nombreRef(v.tipo, v.ref))}</a>` : esc(nombreRef(v.tipo, v.ref))}</span>`;
     return `<article class="tarjeta video" data-clave="${esc(v.clave)}">
       ${htmlReproductor(v)}
@@ -278,6 +280,7 @@
             <option value="suelto">Suelto (sin asociar)</option>
             <option value="acorde">Un acorde de guitarra</option>
             <option value="ukelele">Ukelele (un acorde o general)</option>
+            <option value="piano">Piano (una canción o general)</option>
             <option value="truco">Circo: malabares, contact o monociclo</option>
             <option value="rasgueo">Un rasgueo</option>
             <option value="cancion">Una canción</option>
@@ -294,6 +297,7 @@
     if (tipo === "acorde") return (window.ACORDES || []).map((a) => [a.id, `${a.id} · ${a.nombre}`]);
     if (tipo === "truco") return (window.DISCIPLINAS || []).flatMap((d) => [[`${d.id}:`, `${d.nombre} (general)`], ...d.trucos.map((t) => [`${d.id}:${t.id}`, `${d.nombre} · ${t.nombre}`])]);
     if (tipo === "ukelele") return [["", "General (sin acorde concreto)"], ...(window.ACORDES_UKE || []).map((a) => [a.id, `${a.id} · ${a.nombre}`])];
+    if (tipo === "piano") return [["", "General (sin canción concreta)"], ...(window.CANCIONES_PIANO || []).map((c) => [c.id, c.titulo])];
     if (tipo === "rasgueo") return (window.RASGUEOS || []).map((r) => [r.id, r.nombre]);
     if (tipo === "cancion") return (window.CANCIONES || []).map((c) => [c.id, `${c.titulo} (${c.artista})`]);
     return [];
@@ -438,6 +442,7 @@
     { id: "guitarra", texto: "Guitarra", href: "guitarra.html", icono: "guitarra", paginas: ["guitarra", "acordes", "rasgueos", "canciones"],
       sub: [["guitarra.html", "Guitarra", "guitarra"], ["acordes.html", "Acordes", "acordes"], ["rasgueos.html", "Rasgueos", "rasgueos"], ["canciones.html", "Canciones", "canciones"]] },
     { id: "ukelele", texto: "Ukelele", href: "ukelele.html", icono: "ukelele", paginas: ["ukelele"] },
+    { id: "piano", texto: "Piano", href: "piano.html", icono: "piano", paginas: ["piano"] },
     { id: "circo", texto: "Circo", href: "circo.html", icono: "circo", paginas: ["circo", "bolas", "mazas", "aros", "contact", "monociclo", "numero"],
       sub: [["circo.html", "Circo", "circo"], ["bolas.html", "Bolas", "bolas"], ["mazas.html", "Mazas", "mazas"], ["aros.html", "Aros", "aros"],
         ["contact.html", "Contact ball", "contact"], ["monociclo.html", "Monociclo", "monociclo"], ["numero.html", "Mi número", "numero"]] },

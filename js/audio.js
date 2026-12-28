@@ -63,6 +63,21 @@
     src.stop(t + duracion);
   }
 
+  // Nota de piano: varios armónicos que se apagan, los agudos antes
+  function tocarPiano(midi, duracion = 1) {
+    const c = contexto();
+    const t = c.currentTime + 0.01, f = frecuencia(midi), cola = Math.max(0.5, duracion) + 0.5;
+    [1, 0.45, 0.22, 0.1, 0.05].forEach((vol, k) => {
+      const o = c.createOscillator(), g = c.createGain();
+      o.frequency.value = f * (k + 1) * (1 + 0.0004 * k * k);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.38 * vol, t + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + cola / (1 + k * 0.35));
+      o.connect(g).connect(salida);
+      o.start(t); o.stop(t + cola + 0.05);
+    });
+  }
+
   // Midi de cada cuerda que suena en un acorde (de la cuerda más alta en número a la 1ª)
   function notasAcorde(acorde) {
     const af = afinacion(acorde);
@@ -162,7 +177,7 @@
   };
 
   window.Sonido = {
-    MIDI_AIRE, MIDI_UKE, contexto, tocarMidi, rasguear, pulsarCuerda, golpeApagado, click, Metronomo,
+    MIDI_AIRE, MIDI_UKE, contexto, tocarMidi, tocarPiano, rasguear, pulsarCuerda, golpeApagado, click, Metronomo,
     tocarCuerdaAlAire: (cuerda) => tocarMidi(MIDI_AIRE[6 - cuerda], 0, 0.6, 3.5)
   };
 })();

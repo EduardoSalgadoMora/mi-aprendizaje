@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Piano · Mi aprendizaje</title>
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800;900&family=Noto+Music&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body data-pagina="piano">
+  <section class="cabecera-pagina">
+    <div class="contenedor">
+      <div class="icono-grande"><img src="img/iconos/piano.svg" alt=""></div>
+      <div><h1>Piano</h1><p>Cada nota tiene su color. Encima, el dedo; debajo, la letra y el nombre de la nota.</p></div>
+    </div>
+  </section>
+
+  <main class="contenedor">
+    <section class="seccion tarjeta" id="zona-piano">
+      <div class="barra-piano">
+        <div class="controles-cancion">
+          <a class="btn btn-suave btn-peque" href="#">← Canciones</a>
+          <button type="button" class="btn btn-ambar btn-peque" id="escuchar">▶ Escuchar</button>
+          <label class="velocidad">Velocidad <input type="range" id="velocidad" min="40" max="120" step="10" value="80"> <span id="velocidad-txt"></span></label>
+          <button type="button" class="btn btn-suave btn-peque" id="imprimir">🖨 Imprimir</button>
+        </div>
+        <div class="pestanas" role="group" aria-label="Nombres de las notas">
+          <button type="button" class="pestana" data-modo="letras">C D E</button>
+          <button type="button" class="pestana" data-modo="solfeo">Do Re Mi</button>
+        </div>
+      </div>
+      <div class="teclado" id="teclado"></div>
+      <p class="nota-teclado" style="margin:.7rem 0 0;color:var(--suave);font-size:.9rem">La tecla con la raya negra arriba es el Do central. En las canciones, ↑ es una nota más aguda y ↓ una más grave que esa octava.</p>
+    </section>
+
+    <div id="vista-lista">
+      <section class="seccion tarjeta">
+        <h2>Cómo se lee</h2>
+        <ul class="consejos-lista">
+          <li><b>Los números azules son los dedos</b> de la mano derecha: 1 pulgar, 2 índice, 3 corazón, 4 anular y 5 meñique.</li>
+          <li><b>Un número con círculo</b> avisa de que ahí colocas la mano en un sitio nuevo.</li>
+          <li><b>Cuánto dura:</b> negra, un tiempo; blanca (hueca), dos; redonda (sin palito), cuatro; corchea (con rabito), medio. Un puntillo la alarga la mitad.</li>
+        </ul>
+      </section>
+      <section class="seccion">
+        <h2>Canciones</h2>
+        <div id="lista"></div>
+      </section>
+    </div>
+
+    <div id="vista-cancion" hidden style="margin-top:1.4rem">
+      <section class="tarjeta hoja" id="hoja"></section>
+      <section class="seccion tarjeta no-imprimir">
+        <p class="aviso" id="consejo"></p>
+        <h3 style="margin-bottom:.3rem">¿Cuánto la dominas?</h3>
+        <div id="dominio-cancion"></div>
+      </section>
+      <section class="seccion tarjeta no-imprimir" id="videos-cancion"></section>
+    </div>
+  </main>
+
+  <script src="data/acordes.js"></script>
+  <script src="data/rasgueos.js"></script>
+  <script src="data/canciones.js"></script>
+  <script src="data/videos.js"></script>
+  <script src="data/plan.js"></script>
+  <script src="data/ukelele.js"></script>
+  <script src="data/circo.js"></script>
+  <script src="data/piano.js"></script>
+  <script src="js/diagrama.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ritmo.js"></script>
+  <script src="js/malabares.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/partitura.js"></script>
+  <script src="js/piano.js"></script>
+</body>
+</html>
