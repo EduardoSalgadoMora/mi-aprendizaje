@@ -13,6 +13,8 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   function leerNota(txt) {
+    const r = txt.match(/^R(--?|_)?$/);
+    if (r) return { silencio: true, dur: DURACIONES[r[1] || ""] };
     const m = txt.match(/^([A-G])(\d?)(-{0,3}|\.|_)$/);
     if (!m) throw new Error(`Nota no válida: ${txt}`);
     const i = LETRAS.indexOf(m[1]), octava = m[2] ? +m[2] : 4;
@@ -24,7 +26,7 @@
     const notas = [], barras = [];
     f.notas.trim().split(/\s+/).forEach((x) => { if (x === "|") barras.push(notas.length); else notas.push(leerNota(x)); });
     const dedos = (f.dedos || "").trim().split(/\s+/), letra = (f.letra || "").trim().split(/\s+/);
-    notas.forEach((n, i) => {
+    notas.filter((n) => !n.silencio).forEach((n, i) => {
       const d = dedos[i] || "";
       n.dedo = d.replace(/[()]/g, "");
       n.colocar = d.startsWith("(");
@@ -62,6 +64,11 @@
     barras.forEach((b) => { s += `<line x1="${lim(b)}" x2="${lim(b)}" y1="${BASE - 48}" y2="${BASE}" class="pt-linea"/>`; });
 
     notas.forEach((n, i) => {
+      if (n.silencio) {
+        const signo = { 0.5: "𝄾", 1: "𝄽", 2: "𝄼" }[n.dur];
+        s += `<text x="${xs[i]}" y="${BASE - 12}" class="pt-silencio">${signo}</text>`;
+        return;
+      }
       const x = xs[i], yy = y(n.grado), color = COLORES[n.letra];
       const abajo = n.grado >= 4 * 7 + 6;                       // del Si hacia arriba, plica hacia abajo
       const px = abajo ? x - 7 : x + 7, py = abajo ? yy + 42 : yy - 42;
@@ -84,12 +91,12 @@
       const nom = nombre(n, op.modo), ancho = Math.max(24, nom.length * 9.5 + 10);
       g += `<rect x="${x - ancho / 2}" y="${yNombre - 12}" width="${ancho}" height="24" rx="8" fill="${color}"/>
         <text x="${x}" y="${yNombre + 6}" class="pt-nombre" fill="${TINTA[n.letra] || "#fff"}">${nom}</text>`;
-      if (i < notas.length - 1 && !barras.includes(i + 1) && xs[i + 1] - x > ancho + 8) {
+      if (i < notas.length - 1 && !notas[i + 1].silencio && !barras.includes(i + 1) && xs[i + 1] - x > ancho + 8) {
         g += `<text x="${(x + xs[i + 1]) / 2}" y="${yNombre + 5}" class="pt-guion">-</text>`;
       }
       s += `<g class="pt-nota" data-i="${op.desde + i}"><title>${SOLFEO[n.letra]} (${n.letra}) · dedo ${esc(n.dedo)}</title>${g}</g>`;
     });
-    return `<svg class="partitura" viewBox="0 30 ${W} ${H - 30}" role="img" aria-label="${esc(notas.map((n) => nombre(n, op.modo)).join(" - "))}">${s}</svg>`;
+    return `<svg class="partitura" viewBox="0 30 ${W} ${H - 30}" role="img" aria-label="${esc(notas.filter((n) => !n.silencio).map((n) => nombre(n, op.modo)).join(" - "))}">${s}</svg>`;
   }
 
   window.Partitura = { leerFrase, svg, nombre, COLORES, TINTA, SOLFEO, LETRAS };

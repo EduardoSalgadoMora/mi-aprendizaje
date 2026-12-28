@@ -145,7 +145,7 @@
       const n = actual.notas[i];
       if (!n) { parar(); return; }
       const seg = (n.dur * 60) / (actual.bpm * velocidad());
-      Sonido.tocarPiano(n.midi, seg);
+      if (!n.silencio) Sonido.tocarPiano(n.midi, seg);
       marcar(i); encender(n.midi, n.dedo);
       // un parpadeo antes de la siguiente, para distinguir dos notas iguales seguidas
       setTimeout(() => { if (sonando) encender(null); }, seg * 850);

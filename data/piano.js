@@ -7,9 +7,10 @@
              Duración, pegada a la nota:
                C negra · C- blanca · C-- blanca con puntillo · C--- redonda
                C. negra con puntillo · C_ corchea
+             R es un silencio (R_ de corchea, R de negra, R- de blanca): no lleva dedo ni letra.
              La barra | separa compases.
      dedos:  uno por nota (1 pulgar … 5 meñique). (4) = con círculo: aquí se coloca la mano.
-     letra:  una sílaba por nota (opcional).
+     letra:  una sílaba por nota (opcional). Un - es la misma sílaba en otra nota.
    bpm = negras por minuto.
    ========================================================= */
 window.NIVELES_PIANO = [
@@ -49,6 +50,48 @@ window.CANCIONES_PIANO = [
       { notas: "E G C. D_ | E--- |", dedos: "3 5 1 2 3", letra: "JIN GLE ALL THE WAY" },
       { notas: "F F F. F_ | F E E E_ E_ |", dedos: "4 4 4 4 4 3 3 3 3", letra: "OH WHAT FUN IT IS TO RIDE IN A" },
       { notas: "G G F D | C--- |", dedos: "5 5 4 2 1", letra: "ONE HORSE O PEN SLEIGH" }
+    ]
+  },
+  {
+    id: "muneca-azul", titulo: "Tengo una muñeca vestida de azul", autor: "Popular española", nivel: "basico", compas: "4/4", bpm: 112,
+    consejo: "Son solo dos frases que se repiten. En la segunda, la mano baja una tecla.",
+    frases: [
+      { notas: "G G G A | G E C E |", dedos: "(4) 4 4 5 4 2 1 2", letra: "TEN GO UNA MU ÑE CA VES TI" },
+      { notas: "G- A- | G- R- |", dedos: "4 5 4", letra: "DA DEA ZUL" },
+      { notas: "F F F G | F E D E |", dedos: "(4) 4 4 5 4 3 2 3", letra: "CON SU CA MI SI TA Y SU" },
+      { notas: "F- D- | C- R- |", dedos: "4 2 1", letra: "CA NE SÚ" },
+      { notas: "G G G A | G E C E |", dedos: "(4) 4 4 5 4 2 1 2", letra: "LA SA QUÉA PA SEO Y SE ME" },
+      { notas: "G- A- | G- R- |", dedos: "4 5 4", letra: "CONS TI PÓ" },
+      { notas: "F F F G | F E D E |", dedos: "(4) 4 4 5 4 3 2 3", letra: "LA TEN GOEN LA CA MA CON MU" },
+      { notas: "F- D- | C- R- |", dedos: "4 2 1", letra: "CHO DO LOR" }
+    ]
+  },
+  {
+    id: "debajo-boton", titulo: "Debajo un botón", autor: "Popular", nivel: "basico", compas: "4/4", bpm: 104,
+    consejo: "Los finales «ton, ton, ton» repiten siempre la misma tecla: aprovéchalos para preparar la siguiente posición.",
+    frases: [
+      { notas: "C. D_ E F | G G G- |", dedos: "(1) 2 3 4 5 5 5", letra: "DE BA JOUN BO TÓN TÓN TÓN" },
+      { notas: "A. B_ C5 A | G G G- |", dedos: "(2) 3 4 2 1 1 1", letra: "QUEEN CON TRÓ MAR TÍN TÍN TÍN" },
+      { notas: "F. G_ A F | E E E- |", dedos: "(3) 4 5 3 2 2 2", letra: "HA BÍ AUN RA TÓN TÓN TÓN" },
+      { notas: "D. E_ F D | C C C- |", dedos: "(2) 3 4 2 1 1 1", letra: "AY QUÉ CHI QUI TÍN TÍN TÍN" },
+      { notas: "C. D_ E F | G G G- |", dedos: "1 2 3 4 5 5 5", letra: "AY QUÉ CHI QUI TÍN TÍN TÍN" },
+      { notas: "A. B_ C5 A | G G G- |", dedos: "(2) 3 4 2 1 1 1", letra: "E RAA QUEL RA TÓN TÓN TÓN" },
+      { notas: "F. G_ A F | E E E- |", dedos: "(3) 4 5 3 2 2 2", letra: "QUEEN CON TRÓ MAR TÍN TÍN TÍN" },
+      { notas: "D. E_ F D | C C C- |", dedos: "(2) 3 4 2 1 1 1", letra: "DE BA JOUN BO TÓN TÓN TÓN" }
+    ]
+  },
+  {
+    id: "patio-casa", titulo: "El patio de mi casa", autor: "Popular española", nivel: "basico", compas: "2/4", bpm: 88,
+    consejo: "El pulgar vive en el Sol. Casi todas las frases empiezan con un silencio corto: respira y entra.",
+    frases: [
+      { notas: "R_ G_ C5_ C5_ | C5_ E5_ C5 |", dedos: "(1) 3 3 3 5 3", letra: "EL PA TIO DE MI CA" },
+      { notas: "C5 E5_ C5_ | E5_ C5_ G |", dedos: "3 5 3 5 3 1", letra: "SA ES PAR TI CU LAR" },
+      { notas: "R_ G_ C5_ C5_ | C5_ E5_ D5 |", dedos: "1 3 3 3 5 4", letra: "CUAN DO LLUE VE SE MO" },
+      { notas: "D5 G_ G_ | G_ G_ C5 |", dedos: "4 1 1 1 1 3", letra: "JA CO MO LOS DE MÁS" },
+      { notas: "R_ G_ C5 | D5 C5 |", dedos: "1 3 4 3", letra: "A GÁ CHA TE" },
+      { notas: "R_ G_ C5_ C5_ | D5_ D5_ C5 |", dedos: "1 3 3 4 4 3", letra: "Y VUÉL VE TEA GA CHAR" },
+      { notas: "R_ G_ C5_ C5_ | C5_ C5_ D5 |", dedos: "1 3 3 3 3 4", letra: "QUE LOS A GA CHA DI" },
+      { notas: "D5_ C5_ B | A_ B_ C5 |", dedos: "4 3 2 (1) 2 3", letra: "TOS NO SA BEN BAI LAR" }
     ]
   },
   {
@@ -95,6 +138,57 @@ window.CANCIONES_PIANO = [
       { notas: "E F G- | E F G- |", dedos: "3 4 5 3 4 5", letra: "DÓN DES TÁ DÓN DES TÁ" },
       { notas: "G_ A_ G_ F_ E C | G_ A_ G_ F_ E C |", dedos: "(4) 5 4 3 2 1 4 5 4 3 2 1", letra: "TO CA LA CAM PA NA TO CA LA CAM PA NA" },
       { notas: "C G3 C- | C G3 C- |", dedos: "(4) 1 4 4 1 4", letra: "DIN DON DAN DIN DON DAN" }
+    ]
+  },
+  {
+    id: "arre-borriquito", titulo: "Arre borriquito", autor: "Villancico popular español", nivel: "medio", compas: "4/4", bpm: 138,
+    consejo: "Es el estribillo. Sube a pasitos y baja como un tobogán, hasta las teclas graves.",
+    frases: [
+      { notas: "C C C E | C- C- |", dedos: "(1) 1 1 3 1 1", letra: "A RRE BO RRI QUI TO" },
+      { notas: "C D E F | G- G- |", dedos: "1 2 3 4 5 5", letra: "A RRE BU RRO A RRE" },
+      { notas: "A G F E | D- C- |", dedos: "(5) 4 3 (3) 2 1", letra: "A RRE BO RRI QUI TO" },
+      { notas: "B3 A3 G3 G | E- E- |", dedos: "(3) 2 1 (5) 3 3", letra: "QUE LLE GA MOS TAR DE" },
+      { notas: "C C C E | C- C- |", dedos: "1 1 1 3 1 1", letra: "A RRE BO RRI QUI TO" },
+      { notas: "C D E F | G--- |", dedos: "1 2 3 4 5", letra: "VA MOS A BE LÉN" },
+      { notas: "A G F E | D- C- |", dedos: "(5) 4 3 (3) 2 1", letra: "QUE MA ÑA NAES FIES TA" },
+      { notas: "B3 A3 G3 G | C--- |", dedos: "(3) 2 1 (5) 1", letra: "YAL O TRO TAM BIÉN" }
+    ]
+  },
+  {
+    id: "marimorena", titulo: "La Marimorena (Ande, ande, ande)", autor: "Villancico popular español", nivel: "medio", compas: "4/4", bpm: 144,
+    consejo: "Las dos primeras frases son el estribillo. Al acabar el portal de Belén, vuelve a tocarlas.",
+    frases: [
+      { notas: "C C C D | E E G G | G G F D |", dedos: "(1) 1 1 2 3 3 5 5 5 5 4 2", letra: "AN DE AN DE AN DE LA MA RI MO RE NA" },
+      { notas: "F F E F | G A G F | E D D C |", dedos: "(3) 3 2 3 4 5 4 3 (3) 2 2 1", letra: "AN DE AN DE AN DE QUEES LA NO CHE BUE NA" },
+      { notas: "G C5 C5 C5 | C5 B_ D5_ C5- |", dedos: "(1) 4 4 4 4 3 5 4", letra: "EN EL POR TAL DE BE - LÉN" },
+      { notas: "A B C5 D5 | C5 B A G |", dedos: "2 3 4 5 4 3 2 1", letra: "HAY ES TRE LLAS SOL Y LU NA" },
+      { notas: "G C5 B A | B A G- |", dedos: "1 4 3 2 3 2 1", letra: "LA VIR GEN Y SAN JO SÉ" },
+      { notas: "A_ G_ G G G | F E D C |", dedos: "(5) 4 4 4 4 (4) 3 2 1", letra: "Y EL NI ÑO QUEES TÁEN LA CU NA" }
+    ]
+  },
+  {
+    id: "campana", titulo: "Campana sobre campana", autor: "Villancico popular andaluz", nivel: "medio", compas: "4/4", bpm: 126,
+    consejo: "Donde la letra lleva un guion, la sílaba anterior se canta con dos notas.",
+    frases: [
+      { notas: "C | C C C B3 | C D_ B3_ G3", dedos: "(4) 4 4 4 3 4 5 3 1", letra: "CAM PA NA SO BRE CAM PA - NA" },
+      { notas: "D | D E F E | D E_ D_ C", dedos: "(2) 2 3 4 3 2 3 2 1", letra: "Y SO BRE CAM PA NA U - NA" },
+      { notas: "C | C C C B3 | C D_ B3_ G3", dedos: "(4) 4 4 4 3 4 5 3 1", letra: "A SÓ MA TEA LA VEN TA - NA" },
+      { notas: "D | D E F E | D E_ D_ C", dedos: "(2) 2 3 4 3 2 3 2 1", letra: "VE RÁS EL NI ÑOEN LA CU - NA" },
+      { notas: "E | G G A G | F A G", dedos: "(1) 3 3 4 3 2 4 3", letra: "BE LÉN CAM PA NAS DE BE LÉN" },
+      { notas: "G | A G A B | C5- E", dedos: "(1) 2 1 2 3 4 (1)", letra: "QUE LOS ÁN GE LES TO CAN" },
+      { notas: "A | G F E D | C-- |", dedos: "4 3 2 1 (2) 1", letra: "QUÉ NUE VAS ME TRA ÉIS" }
+    ]
+  },
+  {
+    id: "reyes-magos", titulo: "Ya vienen los Reyes Magos", autor: "Villancico popular español", nivel: "medio", compas: "4/4", bpm: 138,
+    consejo: "Perfecta para el 5 de enero. Las dos primeras frases son iguales.",
+    frases: [
+      { notas: "C E G A | G F G E |", dedos: "(1) 2 4 5 4 3 4 2", letra: "YA VIE NEN LOS RE YES MA GOS" },
+      { notas: "C E G A | G F G E |", dedos: "1 2 4 5 4 3 4 2", letra: "YA VIE NEN LOS RE YES MA GOS" },
+      { notas: "G G G E | C D E", dedos: "(5) 5 5 3 1 2 3", letra: "CA MI NI TO DE BE LÉN" },
+      { notas: "G | A G F E | D B3_ C_ D", dedos: "(4) 5 4 3 2 (3) 1 2 3", letra: "O LÉ O LÉ HO LAN DAY O LÉ" },
+      { notas: "E | G F E D | C- E F |", dedos: "(3) 5 4 3 2 1 3 4", letra: "HO LAN DA YA SE VE YA SE" },
+      { notas: "G- E D | C--- |", dedos: "5 3 2 1", letra: "VE YA SE VE" }
     ]
   },
   {
