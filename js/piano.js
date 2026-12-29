@@ -4,7 +4,7 @@
   const P = Partitura;
   const clave = (c) => `piano:${c.id}`;
   const CANCIONES = CANCIONES_PIANO.map((c) => {
-    const frases = c.frases.map(P.leerFrase);
+    const frases = c.frases.map((f) => ({ ...P.leerFrase(f), parte: f.parte }));
     return { ...c, frases, notas: frases.flatMap((f) => f.notas) };
   });
   const TIPOS = { todas: "Todas", clasica: "Clásica", mundo: "Del mundo", infantil: "Infantiles", villancico: "Villancicos" };
@@ -14,10 +14,12 @@
   let sonando = null; // { t: temporizador }
 
   /* ---------- Teclado (de Sol3 a Sol5) ---------- */
-  const TECLAS = [];
-  for (let m = 55; m <= 79; m++) TECLAS.push(m);
   const BLANCAS = { 0: "C", 2: "D", 4: "E", 5: "F", 7: "G", 9: "A", 11: "B" };
+  // Una canción más aguda alarga el teclado hasta su última nota
   function pintarTeclado() {
+    const TECLAS = [], fin = Math.max(79, ...(actual ? actual.notas.map((n) => n.midi || 0) : []));
+    for (let m = 55; m <= fin; m++) TECLAS.push(m);
+    $("#teclado").classList.toggle("largo", fin > 79);
     const blancas = TECLAS.filter((m) => BLANCAS[m % 12]);
     const ancho = 100 / blancas.length;
     let k = 0;
@@ -97,13 +99,14 @@
       <div class="frases">${actual.frases.map((f, i) => {
         const h = P.svg(f, { modo, compas: i === 0 ? actual.compas : null, desde });
         desde += f.notas.length;
-        return h;
+        return (actual.frases[i].parte ? `<h3 class="parte">${esc(actual.frases[i].parte)}</h3>` : "") + h;
       }).join("")}</div>`;
   }
   function mostrar() {
     parar();
     const id = decodeURIComponent(location.hash.slice(1));
     actual = CANCIONES.find((c) => c.id === id) || null;
+    pintarTeclado();
     $("#zona-piano").classList.toggle("fija", !!actual);
     $("#zona-piano").style.top = `${$(".cabecera").offsetHeight + 6}px`;
     $("#vista-lista").hidden = !!actual;

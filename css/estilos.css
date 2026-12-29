@@ -752,6 +752,8 @@ details > summary.btn::-webkit-details-marker { display: none; }
 .ficha-a4 + .ficha-a4 { break-before: page; }
 .fp-musica { font-family: "Noto Music", "Segoe UI Symbol", serif; fill: #222; }
 .pt-alteracion { font: 24px "Noto Music", "Segoe UI Symbol", serif; fill: #221b30; text-anchor: middle; }
+.pt-tres { font: italic 800 14px var(--f-texto); fill: #221b30; text-anchor: middle; }
+.parte { grid-column: 1 / -1; margin: .6rem 0 0; font-size: 1.15rem; }
 .pt-ligadura { fill: none; stroke: #221b30; stroke-width: 2; }
 /* En el móvil, controles del piano en dos filas para dejar sitio a la partitura */
 #zona-piano.fija .pestana { padding: .3rem .7rem; font-size: .85rem; }
@@ -762,3 +764,5 @@ details > summary.btn::-webkit-details-marker { display: none; }
   #zona-piano.fija .velocidad input { width: 56px; }
   #zona-piano.fija .pestanas { flex-wrap: nowrap; }
 }
+/* Teclado alargado de las canciones muy agudas */
+.teclado.largo .tecla.blanca b { font-size: clamp(.5rem, 1.35vw, .85rem); }

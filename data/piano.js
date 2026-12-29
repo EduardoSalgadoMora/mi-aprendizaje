@@ -7,11 +7,13 @@
              Duración, pegada a la nota:
                C negra · C- blanca · C-- blanca con puntillo · C--- redonda
                C. negra con puntillo · C_ corchea
+               C_. corchea con puntillo · C= semicorchea · Ct corchea de tresillo (van de tres en tres)
              Teclas negras: # sostenido, b bemol, tras la letra: F# · Bb3 · C#5_
              ~ al final liga con la siguiente (suena como una sola; la segunda no lleva dedo ni letra).
              R es un silencio (R_ de corchea, R de negra, R- de blanca): no lleva dedo ni letra.
              La barra | separa compases.
      dedos:  uno por nota (1 pulgar … 5 meñique). (4) = con círculo: aquí se coloca la mano.
+     parte:  título que se pone encima de esa frase, en las canciones largas (opcional).
      letra:  una sílaba por nota (opcional). Un - es la misma sílaba en otra nota.
    tipo: clasica, mundo, infantil o villancico (para el filtro de la lista).
    bpm = negras por minuto.
@@ -349,12 +351,71 @@ window.CANCIONES_PIANO = [
     ]
   },
   {
-    id: "para-elisa", titulo: "Para Elisa", autor: "Ludwig van Beethoven", tipo: "clasica", nivel: "reto", compas: "3/4", bpm: 126,
+    id: "para-elisa", titulo: "Para Elisa (el tema)", autor: "Ludwig van Beethoven", tipo: "clasica", nivel: "reto", compas: "3/4", bpm: 126,
     consejo: "Mi y Re♯ se turnan como un temblor suave. Al soltar el La, la mano salta abajo para subir por el arpegio.",
     frases: [
       { notas: "E5_ D#5_ | E5_ D#5_ E5_ B_ D5_ C5_ | A R_ C_ E_ A_ |", dedos: "(5) 4 5 4 5 2 4 3 1 (1) 2 5" },
       { notas: "B R_ E_ G#_ B_ | C5 R_ E_", dedos: "(5) (1) 2 4 5 1" },
       { notas: "E5_ D#5_ | E5_ D#5_ E5_ B_ D5_ C5_ | A R_ C_ E_ A_ |", dedos: "(5) 4 5 4 5 2 4 3 1 (1) 2 5" },
+      { notas: "B R_ E_ C5_ B_ | A- |", dedos: "(4) 1 5 4 3" }
+    ]
+  },
+  {
+    id: "para-elisa-entera", titulo: "Para Elisa (entera)", autor: "Ludwig van Beethoven", tipo: "clasica", nivel: "reto", compas: "3/4", bpm: 120,
+    consejo: "Es larga: apréndela por partes. El tema vuelve tres veces, así que con la parte 1 ya tienes más de la mitad.",
+    frases: [
+      { parte: "1 · El tema", notas: "E5_ D#5_ | E5_ D#5_ E5_ B_ D5_ C5_ | A R_ C_ E_ A_ |", dedos: "(5) 4 5 4 5 2 4 3 1 (1) 2 5" },
+      { notas: "B R_ E_ G#_ B_ | C5 R_ E_ E5_ D#5_ |", dedos: "(5) (1) 2 4 5 (1) (5) 4" },
+      { notas: "E5_ D#5_ E5_ B_ D5_ C5_ | A R_ C_ E_ A_ |", dedos: "5 4 5 2 4 3 1 (1) 2 5" },
+      { notas: "B R_ E_ C5_ B_ | A R_ B_ C5_ D5_ |", dedos: "(4) 1 5 4 3 (1) 2 3" },
+      { notas: "E5. G_ F5_ E5_ | D5. F_ E5_ D5_ |", dedos: "4 1 5 4 (4) 1 5 4" },
+      { notas: "C5. E_ D5_ C5_ | B R_ E_ E5_ E_ |", dedos: "(4) 1 5 4 3 (1) 5 1" },
+      { notas: "E5_ E5_ E6_ D#5_ E5_ D#5_ | E5_ D#5_ E5_ D#5_ E5_ D#5_ |", dedos: "(1) 1 5 (4) 5 4 5 4 5 4 5 4" },
+      { notas: "E5_ D#5_ E5_ B_ D5_ C5_ | A R_ C_ E_ A_ |", dedos: "5 4 5 2 4 3 1 (1) 2 5" },
+      { notas: "B R_ E_ G#_ B_ | C5 R_ E_ E5_ D#5_ |", dedos: "(5) (1) 2 4 5 (1) (5) 4" },
+      { notas: "E5_ D#5_ E5_ B_ D5_ C5_ | A R_ C_ E_ A_ |", dedos: "5 4 5 2 4 3 1 (1) 2 5" },
+      { notas: "B R_ E_ C5_ B_ | A R_ C5_ C5_ C5_ |", dedos: "(4) 1 5 4 3 (4) 4 4" },
+      { parte: "2 · La parte alegre", notas: "C5- F5_. E5= | E5 D5 Bb5_. A5= |", dedos: "(2) 5 4 4 3 (5) 4" },
+      { notas: "A5_ G5_ F5_ E5_ D5_ C5_ | Bb A A= G= A= Bb= |", dedos: "4 3 2 1 (4) 3 2 1 (2) 1 2 3" },
+      { notas: "C5- D5_ D#5_ | E5. E5_ F5_ A_ |", dedos: "4 (2) 3 4 4 5 1" },
+      { notas: "C5- D5_. B= |", dedos: "3 4 2" },
+      { notas: "C5= G5= G= G5= A= G5= B= G5= C5= G5= D5= G5= |", dedos: "(2) 5 1 5 1 5 1 5 1 5 2 5" },
+      { notas: "E5= G5= C6= B5= A5= G5= F5= E5= D5= G5= F5= D5= |", dedos: "(1) 2 5 4 3 2 1 (3) 2 5 4 2" },
+      { notas: "C5= G5= G= G5= A= G5= B= G5= C5= G5= D5= G5= |", dedos: "(2) 5 1 5 1 5 1 5 1 5 2 5" },
+      { notas: "E5= G5= C6= B5= A5= G5= F5= E5= D5= G5= F5= D5= |", dedos: "(1) 2 5 4 3 2 1 (3) 2 5 4 2" },
+      { notas: "E5= F5= E5= D#5= E5= B= E5= D#5= E5= B= E5= D#5= |", dedos: "(4) 5 4 3 4 1 4 3 4 1 4 3" },
+      { notas: "E5. B_ E5_ D#5_ | E5. B_ E5_ D#5_ |", dedos: "4 1 4 3 4 1 4 3" },
+      { notas: "E5_ D#5_ E5_ D#5_ E5_ D#5_ |", dedos: "5 4 5 4 5 4" },
+      { parte: "3 · Vuelve el tema", notas: "E5_ D#5_ E5_ B_ D5_ C5_ | A R_ C_ E_ A_ |", dedos: "5 4 5 2 4 3 1 (1) 2 5" },
+      { notas: "B R_ E_ G#_ B_ | C5 R_ E_ E5_ D#5_ |", dedos: "(5) (1) 2 4 5 (1) (5) 4" },
+      { notas: "E5_ D#5_ E5_ B_ D5_ C5_ | A R_ C_ E_ A_ |", dedos: "5 4 5 2 4 3 1 (1) 2 5" },
+      { notas: "B R_ E_ C5_ B_ | A R_ B_ C5_ D5_ |", dedos: "(4) 1 5 4 3 (1) 2 3" },
+      { notas: "E5. G_ F5_ E5_ | D5. F_ E5_ D5_ |", dedos: "4 1 5 4 (4) 1 5 4" },
+      { notas: "C5. E_ D5_ C5_ | B R_ E_ E5_ E_ |", dedos: "(4) 1 5 4 3 (1) 5 1" },
+      { notas: "E5_ E5_ E6_ D#5_ E5_ D#5_ | E5_ D#5_ E5_ D#5_ E5_ D#5_ |", dedos: "(1) 1 5 (4) 5 4 5 4 5 4 5 4" },
+      { notas: "E5_ D#5_ E5_ B_ D5_ C5_ | A R_ C_ E_ A_ |", dedos: "5 4 5 2 4 3 1 (1) 2 5" },
+      { notas: "B R_ E_ G#_ B_ | C5 R_ E_ E5_ D#5_ |", dedos: "(5) (1) 2 4 5 (1) (5) 4" },
+      { notas: "E5_ D#5_ E5_ B_ D5_ C5_ | A R_ C_ E_ A_ |", dedos: "5 4 5 2 4 3 1 (1) 2 5" },
+      { notas: "B R_ E_ C5_ B_ | A R- |", dedos: "(4) 1 5 4 3" },
+      { parte: "4 · La tormenta", notas: "C#5-- | D5- E5_ F5_ | F5- F5 |", dedos: "(2) 3 4 5 5 5" },
+      { notas: "E5-- | D5- C5_ B_ | A- A |", dedos: "4 (4) 3 2 1 1" },
+      { notas: "A C5 B | A-- |", dedos: "1 3 2 1" },
+      { notas: "C#5-- | D5- E5_ F5_ | F5- F5 |", dedos: "(2) 3 4 5 5 5" },
+      { notas: "F5-- | Eb5- D5_ C5_ | Bb- A |", dedos: "5 4 3 2 (3) 2" },
+      { notas: "G#- G# | A- R | B R- |", dedos: "1 1 2 3" },
+      { notas: "A3t Ct Et At C5t E5t D5t C5t Bt |", dedos: "(1) 2 4 (1) 3 5 4 3 2" },
+      { notas: "At C5t E5t A5t C6t E6t D6t C6t B5t |", dedos: "(1) 2 4 (1) 3 5 4 3 2" },
+      { notas: "C#6t C6t B5t Bb5t A5t G#5t G5t F#5t F5t |", dedos: "(3) 2 1 3 1 3 1 3 1" },
+      { parte: "5 · El final", notas: "E5_ D#5_ E5_ B_ D5_ C5_ | A R_ C_ E_ A_ |", dedos: "5 4 5 2 4 3 1 (1) 2 5" },
+      { notas: "B R_ E_ G#_ B_ | C5 R_ E_ E5_ D#5_ |", dedos: "(5) (1) 2 4 5 (1) (5) 4" },
+      { notas: "E5_ D#5_ E5_ B_ D5_ C5_ | A R_ C_ E_ A_ |", dedos: "5 4 5 2 4 3 1 (1) 2 5" },
+      { notas: "B R_ E_ C5_ B_ | A R_ B_ C5_ D5_ |", dedos: "(4) 1 5 4 3 (1) 2 3" },
+      { notas: "E5. G_ F5_ E5_ | D5. F_ E5_ D5_ |", dedos: "4 1 5 4 (4) 1 5 4" },
+      { notas: "C5. E_ D5_ C5_ | B R_ E_ E5_ E_ |", dedos: "(4) 1 5 4 3 (1) 5 1" },
+      { notas: "E5_ E5_ E6_ D#5_ E5_ D#5_ | E5_ D#5_ E5_ D#5_ E5_ D#5_ |", dedos: "(1) 1 5 (4) 5 4 5 4 5 4 5 4" },
+      { notas: "E5_ D#5_ E5_ B_ D5_ C5_ | A R_ C_ E_ A_ |", dedos: "5 4 5 2 4 3 1 (1) 2 5" },
+      { notas: "B R_ E_ G#_ B_ | C5 R_ E_ E5_ D#5_ |", dedos: "(5) (1) 2 4 5 (1) (5) 4" },
+      { notas: "E5_ D#5_ E5_ B_ D5_ C5_ | A R_ C_ E_ A_ |", dedos: "5 4 5 2 4 3 1 (1) 2 5" },
       { notas: "B R_ E_ C5_ B_ | A- |", dedos: "(4) 1 5 4 3" }
     ]
   },

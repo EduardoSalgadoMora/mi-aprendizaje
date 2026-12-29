@@ -72,11 +72,11 @@
     const filas = [];
     c.frases.forEach((f) => {
       const u = filas[filas.length - 1];
-      if (u && u.notas.length + f.notas.length <= max) {
+      if (u && !f.parte && u.notas.length + f.notas.length <= max) {
         const d = u.notas.length;
         f.barras.forEach((b) => u.barras.push(b + d));
         u.notas.push(...f.notas);
-      } else filas.push({ notas: [...f.notas], barras: [...f.barras] });
+      } else filas.push({ notas: [...f.notas], barras: [...f.barras], parte: f.parte });
     });
     return filas;
   }
@@ -101,7 +101,7 @@
     const grupos = [];
     notas.forEach((n, i) => {
       const g = grupos[grupos.length - 1];
-      if (n.silencio || n.dur !== 0.5) return;
+      if (n.silencio || n.dur >= 1) return;
       if (g && g[g.length - 1] === i - 1 && notas[g[0]].tiempo === n.tiempo) g.push(i); else grupos.push([i]);
     });
     const punta = notas.map((n) => n.silencio ? 28 : y(n.grado) + (abajo(n) ? 50 : -50)), baja = notas.map((n) => !n.silencio && abajo(n));
@@ -113,15 +113,15 @@
     });
 
     const tocadas = notas.map((n, i) => ({ n, i })).filter((q) => !q.n.silencio);
-    const arriba = Math.min(0, ...tocadas.map(({ n, i }) => Math.min(y(n.grado) - 9, punta[i])));
-    const fondo = Math.max(56, ...tocadas.map(({ n, i }) => Math.max(y(n.grado) + 9, punta[i])));
+    const arriba = Math.min(0, ...tocadas.map(({ n, i }) => Math.min(y(n.grado) - 9, punta[i] - (n.tres && !baja[i] ? 18 : 0))));
+    const fondo = Math.max(56, ...tocadas.map(({ n, i }) => Math.max(y(n.grado) + 9, punta[i] + (n.tres && baja[i] ? 20 : 0))));
     const conLetra = notas.some((n) => n.silaba);
     const yDedo = arriba - 14, yNombre = Math.max(fondo + 24, 88), yLetra = yNombre + 20;
-    const techo = yDedo - 22, suelo = (conLetra ? yLetra : yNombre) + 5;
-    const hueco = u * 1.05, tamNombre = Math.min(17, hueco * 0.42), tamLetra = Math.min(14, hueco * 0.32);
+    const techo = yDedo - 22 - (f.parte ? 30 : 0), suelo = (conLetra ? yLetra : yNombre) + 5;
+    const hueco = u * 1.05, largoNom = Math.max(...tocadas.map(({ n }) => nom(n).length)), tamNombre = Math.min(17, hueco * 0.42, (hueco * 1.5) / largoNom), tamLetra = Math.min(14, hueco * 0.32);
 
     function dibujar(arr) {
-      let s = "";
+      let s = f.parte ? texto(X0, techo + 16, f.parte, 19, { peso: 700, ancla: "start" }) : "";
       for (let k = 0; k < 5; k++) s += `<line x1="${X0}" x2="${X1}" y1="${k * 14}" y2="${k * 14}" stroke="${NEGRO}" stroke-width="1.6"/>`;
       s += `<text x="${X0 + 5}" y="42" font-size="56" class="fp-musica">𝄞</text>`;
       if (op.compas) { const [a, b] = op.compas.split("/"); s += texto(X0 + 60, 26, a, 32, { peso: 700 }) + texto(X0 + 60, 54, b, 32, { peso: 700 }); }
@@ -142,11 +142,12 @@
         if (n.dur < 4) s += `<line x1="${px}" x2="${px}" y1="${cy}" y2="${punta[i]}" stroke="${col}" stroke-width="7"/>`;
         if (n.dur >= 2) s += `<ellipse cx="${cx}" cy="${cy}" rx="10" ry="6.5" fill="#fff" stroke="${col}" stroke-width="3.6"/>`;
         else s += `<ellipse cx="${cx}" cy="${cy}" rx="12" ry="8.5" fill="${col}"/>`;
-        if (n.dur === 0.5 && !unidas.some((g) => g.includes(i))) {
+        for (let c = 0; c < (n.dur >= 1 || unidas.some((g) => g.includes(i)) ? 0 : n.dur === 0.25 ? 2 : 1); c++) {
           const d = baja[i] ? -1 : 1;
-          s += `<path d="M${px + 2} ${punta[i]} q2 ${10 * d} 9 ${16 * d} q8 ${8 * d} 2 ${17 * d}" fill="none" stroke="${NEGRO}" stroke-width="3.4" stroke-linecap="round"/>`;
+          s += `<path d="M${px + 2} ${punta[i] + 11 * d * c} q2 ${10 * d} 9 ${16 * d} q8 ${8 * d} 2 ${17 * d}" fill="none" stroke="${NEGRO}" stroke-width="3.4" stroke-linecap="round"/>`;
         }
-        if (n.dur === 1.5 || n.dur === 3) s += `<circle cx="${cx + 19}" cy="${cy - 5}" r="3.2" fill="${NEGRO}"/>`;
+        if (n.tres) s += texto(px, baja[i] ? punta[i] + 17 : punta[i] - 6, "3", 14, { peso: 600 });
+        if ([0.75, 1.5, 3].includes(n.dur)) s += `<circle cx="${cx + 19}" cy="${cy - 5}" r="3.2" fill="${NEGRO}"/>`;
         if (n.alt) s += `<text x="${cx - 19}" y="${cy + 8}" font-size="25" text-anchor="middle" class="fp-musica">${n.alt === 1 ? "♯" : "♭"}</text>`;
         if (n.liga) {
           const fin = i + 1 < notas.length ? xs[i + 1] : X1, d = baja[i] ? -1 : 1, ya = cy + 13 * d;
@@ -161,6 +162,13 @@
       unidas.forEach((g) => {
         const lado = baja[g[0]] ? -8 : 8, k = baja[g[0]] ? -6 : 0;
         s += `<rect x="${xs[g[0]] + lado - 3.5}" y="${punta[g[0]] + k}" width="${xs[g[g.length - 1]] - xs[g[0]] + 7}" height="6" fill="${NEGRO}"/>`;
+        // segunda barra de las semicorcheas
+        g.forEach((i, j) => {
+          if (notas[i].dur !== 0.25) return;
+          const sig = j + 1 < g.length && notas[g[j + 1]].dur === 0.25, ant = j && notas[g[j - 1]].dur === 0.25;
+          const x2 = sig ? xs[g[j + 1]] : ant ? null : xs[i] + (j ? -14 : 14);
+          if (x2 !== null) s += `<rect x="${Math.min(xs[i], x2) + lado - 3.5}" y="${punta[g[0]] + k + (lado < 0 ? -10 : 10)}" width="${Math.abs(x2 - xs[i]) + (sig ? 7 : 0)}" height="5" fill="${NEGRO}"/>`;
+        });
       });
       return `<g transform="translate(0 ${arr - techo})">${s}</g>`;
     }
@@ -203,7 +211,7 @@
     let hojas = filas ? [filas] : [[]];
     if (!filas) {                                               // muy larga: varias hojas
       conDibujos = false;
-      intento(20).forEach((f) => {
+      intento(24).forEach((f) => {
         const h = hojas[hojas.length - 1];
         if (h.length && alto([...h, f]) > (hojas.length === 1 ? cabe.false : FIN - 90 - hConsejo)) hojas.push([f]); else h.push(f);
       });
@@ -211,7 +219,7 @@
     return hojas.map((fs, p) => {
       const y0 = p ? 90 : Y0, ult = p === hojas.length - 1;
       const hueco = Math.min(46, 12 + ((conDibujos ? 1040 : FIN) - y0 - hConsejo - alto(fs)) / fs.length);
-      let y = y0, s = p ? texto(X0, 60, `${c.titulo} (${p + 1})`, 24, { peso: 700, ancla: "start" }) : cabecera(c);
+      let y = y0, s = p ? texto(X0, 60, `${c.titulo} · hoja ${p + 1}`, 24, { peso: 700, ancla: "start" }) : cabecera(c);
       fs.forEach((f) => { s += f.dibujar(y); y += f.alto + hueco; });
       if (ult) consejo.forEach((l, i) => { s += texto(W / 2, Math.min(y + 14, (conDibujos ? 1040 : FIN) - hConsejo + 26) + i * 23, l, 18); });
       if (ult && conDibujos) s += dibujos();
