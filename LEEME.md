@@ -44,3 +44,7 @@ Cada vídeo lleva `tipo` (`acorde`, `ukelele`, `rasgueo`, `cancion`, `piano`, `t
 ## Tus datos
 
 Notas, vídeos guardados, canciones propias y progreso se guardan en el navegador. Haz de vez en cuando una copia en *Notas → Copia de seguridad*.
+
+## Publicar cambios
+
+Ejecuta `sh version.sh` antes del commit: cambia el `?v=` de estilos y scripts para que baste con recargar la página (F5) y se vea lo nuevo.
