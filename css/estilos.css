@@ -741,14 +741,18 @@ details > summary.btn::-webkit-details-marker { display: none; }
 @media (min-width: 901px) and (max-width: 1280px) { .cabecera .contenedor { gap: .8rem; } .nav { gap: 0; } .nav a { padding: .5rem .6rem; font-size: .88rem; } .nav a img { width: 17px; height: 17px; } }
 @media (max-width: 600px) { .velocidad input { width: 80px; } #imprimir { display: none; } #zona-piano.fija .teclado { height: 92px; } .teclado { height: 120px; } .hoja { padding: 1rem .6rem; } }
 
+/* Al imprimir una canción sale solo la ficha A4 de js/ficha-piano.js */
+#ficha { display: none; }
 @media print {
-  body[data-pagina="piano"] { background: #fff; }
-  body[data-pagina="piano"] :is(.cabecera, .cabecera-pagina, .pie, #zona-piano, .no-imprimir, .toast) { display: none !important; }
-  body[data-pagina="piano"] .hoja { box-shadow: none; border: 0; padding: 0; }
-  body[data-pagina="piano"] .frases { grid-template-columns: 1fr 1fr; gap: 1.4rem 1rem; }
-  body[data-pagina="piano"] * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .partitura { break-inside: avoid; }
+  body[data-pagina="piano"] { background: #fff; margin: 0; padding: 0; }
+  body[data-pagina="piano"]:has(#ficha svg) > :not(#ficha) { display: none !important; }
+  #ficha { display: block; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+.ficha-a4 { display: block; width: 210mm; height: 296.5mm; break-inside: avoid; font-family: Fredoka, Nunito, sans-serif; }
+.ficha-a4 + .ficha-a4 { break-before: page; }
+.fp-musica { font-family: "Noto Music", "Segoe UI Symbol", serif; fill: #222; }
+.pt-alteracion { font: 24px "Noto Music", "Segoe UI Symbol", serif; fill: #221b30; text-anchor: middle; }
+.pt-ligadura { fill: none; stroke: #221b30; stroke-width: 2; }
 /* En el móvil, controles del piano en dos filas para dejar sitio a la partitura */
 #zona-piano.fija .pestana { padding: .3rem .7rem; font-size: .85rem; }
 @media (max-width: 600px) {

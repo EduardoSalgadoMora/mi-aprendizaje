@@ -7,8 +7,9 @@
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800;900&family=Noto+Music&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800;900&family=Noto+Music&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
+  <style>@page { size: A4 portrait; margin: 0; }</style>
 </head>
 <body data-pagina="piano">
   <section class="cabecera-pagina">
@@ -42,11 +43,13 @@
         <ul class="consejos-lista">
           <li><b>Los números azules son los dedos</b> de la mano derecha: 1 pulgar, 2 índice, 3 corazón, 4 anular y 5 meñique.</li>
           <li><b>Un número con círculo</b> avisa de que ahí colocas la mano en un sitio nuevo.</li>
-          <li><b>Cuánto dura:</b> negra, un tiempo; blanca (hueca), dos; redonda (sin palito), cuatro; corchea (con rabito), medio. Un puntillo la alarga la mitad. Los signos sin color son silencios: ahí no se toca.</li>
+          <li><b>Cuánto dura:</b> negra, un tiempo; blanca (hueca), dos; redonda (sin palito), cuatro; corchea (con rabito), medio. Un puntillo la alarga la mitad. Los signos sin color son silencios: ahí no se toca. Una curva une dos notas que suenan como una sola: mantén la tecla.</li>
+          <li><b>♯ y ♭ son teclas negras:</b> ♯ es la que está a la derecha de esa nota y ♭ la que está a la izquierda.</li>
         </ul>
       </section>
       <section class="seccion">
         <h2>Canciones</h2>
+        <div class="pestanas" id="filtro" role="group" aria-label="Tipo de canción" style="margin:.6rem 0 0"></div>
         <div id="lista"></div>
       </section>
     </div>
@@ -61,6 +64,7 @@
       <section class="seccion tarjeta no-imprimir" id="videos-cancion"></section>
     </div>
   </main>
+  <div id="ficha" aria-hidden="true"></div>
 
   <script src="data/acordes.js"></script>
   <script src="data/rasgueos.js"></script>
@@ -76,6 +80,7 @@
   <script src="js/malabares.js"></script>
   <script src="js/comun.js"></script>
   <script src="js/partitura.js"></script>
+  <script src="js/ficha-piano.js"></script>
   <script src="js/piano.js"></script>
 </body>
 </html>

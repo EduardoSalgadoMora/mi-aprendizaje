@@ -11,7 +11,7 @@ acordes.html    Acordes por niveles (con sonido, «lo domino» y vídeos)
 rasgueos.html   Rasgueos y arpegios con metrónomo
 canciones.html  Canciones de práctica, modo práctica y canciones propias (guitarra o ukelele)
 ukelele.html    Ukelele: afinación, acordes de 4 cuerdas, canciones y vídeos
-piano.html      Piano: teclado, canciones con notas de colores, dedos, letra y nombre de cada nota
+piano.html      Piano: teclado, canciones con notas de colores, dedos, letra y nombre de cada nota. Al imprimir sale una ficha A4 (js/ficha-piano.js)
 circo.html      Circo: resumen de disciplinas y qué es el siteswap
 bolas.html, mazas.html, aros.html, contact.html, monociclo.html
                 Trucos por niveles con pasos, animación (siteswap), dominio de 0 a 10 y vídeos

@@ -7,6 +7,8 @@
     const frases = c.frases.map(P.leerFrase);
     return { ...c, frases, notas: frases.flatMap((f) => f.notas) };
   });
+  const TIPOS = { todas: "Todas", clasica: "Clásica", mundo: "Del mundo", infantil: "Infantiles", villancico: "Villancicos" };
+  let tipo = "todas";
   let modo = almacen.leer("piano-nombres", "letras");
   let actual = null;
   let sonando = null; // { t: temporizador }
@@ -57,9 +59,11 @@
 
   /* ---------- Lista de canciones ---------- */
   function pintarLista() {
-    $("#lista").innerHTML = NIVELES_PIANO.map((n) => `<section class="seccion">
+    $("#filtro").innerHTML = Object.entries(TIPOS).map(([id, t]) => `<button type="button" class="pestana${id === tipo ? " activa" : ""}" data-tipo="${id}" aria-pressed="${id === tipo}">${t}</button>`).join("");
+    const visibles = CANCIONES.filter((c) => tipo === "todas" || c.tipo === tipo);
+    $("#lista").innerHTML = NIVELES_PIANO.filter((n) => visibles.some((c) => c.nivel === n.id)).map((n) => `<section class="seccion">
         <header><div><h3 style="font-size:1.45rem">${esc(n.nombre)}</h3><p>${esc(n.texto)}</p></div></header>
-        <div class="rejilla rejilla-3">${CANCIONES.filter((c) => c.nivel === n.id).map((c) => {
+        <div class="rejilla rejilla-3">${visibles.filter((c) => c.nivel === n.id).map((c) => {
           const nv = videos.de("piano", c.id).length;
           const usadas = [...P.LETRAS].filter((l) => c.notas.some((x) => x.letra === l));
           return `<article class="tarjeta truco" data-id="${c.id}">
@@ -72,6 +76,13 @@
         }).join("")}</div>
       </section>`).join("");
   }
+  $("#filtro").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tipo]");
+    if (!b) return;
+    tipo = b.dataset.tipo;
+    pintarLista();
+    $(`#filtro [data-tipo="${tipo}"]`).focus();
+  });
   dominio.activar($("#lista"));
   $("#lista").addEventListener("click", (e) => {
     if (e.target.closest(".dominio, a")) return;
@@ -100,6 +111,7 @@
     if (!actual) { document.title = "Piano · Mi aprendizaje"; pintarLista(); return; }
     document.title = `${actual.titulo} · Mi aprendizaje`;
     pintarHoja();
+    document.fonts.load("700 45px Fredoka").catch(() => {});   // para que Ctrl+P también la tenga lista
     $("#consejo").textContent = `💡 ${actual.consejo}`;
     $("#dominio-cancion").innerHTML = dominio.html(clave(actual), true);
     pintarVideos();
@@ -144,11 +156,16 @@
     const paso = () => {
       const n = actual.notas[i];
       if (!n) { parar(); return; }
-      const seg = (n.dur * 60) / (actual.bpm * velocidad());
-      if (!n.silencio) Sonido.tocarPiano(n.midi, seg);
-      marcar(i); encender(n.midi, n.dedo);
+      const negra = 60 / (actual.bpm * velocidad()), seg = n.dur * negra;
+      if (!n.silencio && !n.ligada) {
+        let dur = n.dur;                                        // las notas ligadas suenan como una sola
+        for (let k = i; actual.notas[k].liga && actual.notas[k + 1]; k++) dur += actual.notas[k + 1].dur;
+        Sonido.tocarPiano(n.midi, dur * negra);
+      }
+      marcar(i);
+      if (!n.ligada) encender(n.midi, n.dedo);
       // un parpadeo antes de la siguiente, para distinguir dos notas iguales seguidas
-      setTimeout(() => { if (sonando) encender(null); }, seg * 850);
+      if (!n.liga) setTimeout(() => { if (sonando) encender(null); }, seg * 850);
       i++; cuando += seg * 1000;
       sonando.t = setTimeout(paso, Math.max(0, cuando - performance.now()));
     };
@@ -164,7 +181,15 @@
     Sonido.tocarPiano(n.midi, 1);
     marcar(i); encender(n.midi, n.dedo);
   });
-  $("#imprimir").addEventListener("click", () => { parar(); print(); });
+  // La ficha se prepara aparte (js/ficha-piano.js) y solo se ve al imprimir
+  const FUENTES = ["400 18px Fredoka", "700 45px Fredoka"];
+  const prepararFicha = () => { $("#ficha").innerHTML = actual ? FichaPiano.paginas(actual).join("") : ""; };
+  window.addEventListener("beforeprint", prepararFicha);
+  $("#imprimir").addEventListener("click", async () => {
+    parar(); prepararFicha();
+    await Promise.race([Promise.all(FUENTES.map((f) => document.fonts.load(f, "aA♯"))), new Promise((r) => setTimeout(r, 2500))]).catch(() => {});
+    print();
+  });
   window.addEventListener("pagehide", parar);
 
   pintarModo();

@@ -15,10 +15,10 @@
   function leerNota(txt) {
     const r = txt.match(/^R(--?|_)?$/);
     if (r) return { silencio: true, dur: DURACIONES[r[1] || ""] };
-    const m = txt.match(/^([A-G])(\d?)(-{0,3}|\.|_)$/);
+    const m = txt.match(/^([A-G])([#b]?)(\d?)(-{0,3}|\.|_)(~?)$/);
     if (!m) throw new Error(`Nota no válida: ${txt}`);
-    const i = LETRAS.indexOf(m[1]), octava = m[2] ? +m[2] : 4;
-    return { letra: m[1], octava, figura: m[3], dur: DURACIONES[m[3]], grado: octava * 7 + i, midi: 12 * (octava + 1) + SEMITONOS[i] };
+    const i = LETRAS.indexOf(m[1]), alt = { "#": 1, b: -1 }[m[2]] || 0, octava = m[3] ? +m[3] : 4;
+    return { letra: m[1], alt, octava, figura: m[4], dur: DURACIONES[m[4]], liga: !!m[5], grado: octava * 7 + i, midi: 12 * (octava + 1) + SEMITONOS[i] + alt };
   }
 
   // Convierte una frase de data/piano.js en { notas, barras } (barras: índice de nota tras la que va)
@@ -26,7 +26,9 @@
     const notas = [], barras = [];
     f.notas.trim().split(/\s+/).forEach((x) => { if (x === "|") barras.push(notas.length); else notas.push(leerNota(x)); });
     const dedos = (f.dedos || "").trim().split(/\s+/), letra = (f.letra || "").trim().split(/\s+/);
-    notas.filter((n) => !n.silencio).forEach((n, i) => {
+    // tras una ligadura (~) la nota se mantiene: ni dedo ni sílaba
+    notas.forEach((n, i) => { n.ligada = !!(i && notas[i - 1].liga); });
+    notas.filter((n) => !n.silencio && !n.ligada).forEach((n, i) => {
       const d = dedos[i] || "";
       n.dedo = d.replace(/[()]/g, "");
       n.colocar = d.startsWith("(");
@@ -37,7 +39,8 @@
 
   function nombre(n, modo) {
     const marca = n.octava > 4 ? "↑" : n.octava < 4 ? "↓" : "";
-    return (modo === "solfeo" ? SOLFEO[n.letra] : n.letra) + marca;
+    const alt = n.alt === 1 ? "♯" : n.alt === -1 ? "♭" : "";
+    return (modo === "solfeo" ? SOLFEO[n.letra] : n.letra) + alt + marca;
   }
 
   /* op: { modo: "letras"|"solfeo", compas (solo en la primera frase), desde: índice de la primera nota } */
@@ -74,6 +77,7 @@
       const px = abajo ? x - 7 : x + 7, py = abajo ? yy + 42 : yy - 42;
       let g = `<rect x="${x - 20}" y="34" width="40" height="${H - 34}" class="pt-zona"/>`;
       // líneas adicionales
+      for (let q = MI4 + 10; q <= n.grado; q += 2) g += `<line x1="${x - 14}" x2="${x + 14}" y1="${y(q)}" y2="${y(q)}" class="pt-linea"/>`;
       for (let q = MI4 - 2; q >= n.grado; q -= 2) g += `<line x1="${x - 14}" x2="${x + 14}" y1="${y(q)}" y2="${y(q)}" class="pt-linea"/>`;
       if (n.dur < 4) g += `<line x1="${px}" x2="${px}" y1="${yy}" y2="${py}" stroke="${color}" stroke-width="7" stroke-linecap="round"/>`;
       if (n.dur === 0.5) {
@@ -83,6 +87,12 @@
       const hueca = n.dur >= 2;
       g += `<ellipse cx="${x}" cy="${yy}" rx="8.5" ry="6" transform="rotate(-20 ${x} ${yy})" class="${hueca ? "pt-hueca" : "pt-llena"}"${n.dur === 4 ? ` style="stroke:${color};stroke-width:4"` : ""}/>`;
       if (n.figura === "." || n.figura === "--") g += `<circle cx="${x + 17}" cy="${yy - 4}" r="2.6" class="pt-llena"/>`;
+      if (n.alt) g += `<text x="${x - 16}" y="${yy + 7}" class="pt-alteracion">${n.alt === 1 ? "♯" : "♭"}</text>`;
+      if (n.liga) {
+        const fin = i + 1 < notas.length ? xs[i + 1] : W - 4, d = abajo ? -1 : 1, ya = yy + 11 * d;
+        g += `<path d="M${x + 3} ${ya} Q${(x + fin) / 2} ${ya + 11 * d} ${fin - 3} ${ya}" class="pt-ligadura"/>`;
+      }
+      if (n.ligada) { s += `<g class="pt-nota" data-i="${op.desde + i}">${g}</g>`; return; }
       // dedo
       if (n.colocar) g += `<circle cx="${x}" cy="52" r="14" class="pt-circulo"/>`;
       g += `<text x="${x}" y="59" class="pt-dedo">${esc(n.dedo)}</text>`;
@@ -91,12 +101,12 @@
       const nom = nombre(n, op.modo), ancho = Math.max(24, nom.length * 9.5 + 10);
       g += `<rect x="${x - ancho / 2}" y="${yNombre - 12}" width="${ancho}" height="24" rx="8" fill="${color}"/>
         <text x="${x}" y="${yNombre + 6}" class="pt-nombre" fill="${TINTA[n.letra] || "#fff"}">${nom}</text>`;
-      if (i < notas.length - 1 && !notas[i + 1].silencio && !barras.includes(i + 1) && xs[i + 1] - x > ancho + 8) {
+      if (i < notas.length - 1 && !notas[i + 1].silencio && !notas[i + 1].ligada && !barras.includes(i + 1) && xs[i + 1] - x > ancho + 8) {
         g += `<text x="${(x + xs[i + 1]) / 2}" y="${yNombre + 5}" class="pt-guion">-</text>`;
       }
-      s += `<g class="pt-nota" data-i="${op.desde + i}"><title>${SOLFEO[n.letra]} (${n.letra}) · dedo ${esc(n.dedo)}</title>${g}</g>`;
+      s += `<g class="pt-nota" data-i="${op.desde + i}"><title>${nombre(n, "solfeo")} (${nombre(n)}) · dedo ${esc(n.dedo)}</title>${g}</g>`;
     });
-    return `<svg class="partitura" viewBox="0 30 ${W} ${H - 30}" role="img" aria-label="${esc(notas.filter((n) => !n.silencio).map((n) => nombre(n, op.modo)).join(" - "))}">${s}</svg>`;
+    return `<svg class="partitura" viewBox="0 30 ${W} ${H - 30}" role="img" aria-label="${esc(notas.filter((n) => !n.silencio && !n.ligada).map((n) => nombre(n, op.modo)).join(" - "))}">${s}</svg>`;
   }
 
   window.Partitura = { leerFrase, svg, nombre, COLORES, TINTA, SOLFEO, LETRAS };
