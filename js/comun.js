@@ -509,6 +509,21 @@
     document.body.appendChild(b);
   }
 
+  /* ---------- Pantalla encendida ----------
+     Mientras la web está a la vista, el móvil no se bloquea solo. Al salir o cambiar de
+     aplicación el navegador lo suelta, así que se vuelve a pedir al regresar.
+     Solo funciona en https (no al abrir el archivo con doble clic en algunos navegadores). */
+  let pantalla = null, pidiendo = false;
+  async function mantenerPantalla() {
+    if (!("wakeLock" in navigator) || document.visibilityState !== "visible" || pidiendo || (pantalla && !pantalla.released)) return;
+    pidiendo = true;
+    try { pantalla = await navigator.wakeLock.request("screen"); } catch (e) { /* ahorro de batería o sin permiso: se reintenta al tocar */ }
+    pidiendo = false;
+  }
+  document.addEventListener("visibilitychange", mantenerPantalla);
+  document.addEventListener("click", mantenerPantalla);
+  mantenerPantalla();
+
   document.addEventListener("DOMContentLoaded", () => { pintarCabecera(); botonVolverAlPlan(); });
 
   window.Guitarra = {
