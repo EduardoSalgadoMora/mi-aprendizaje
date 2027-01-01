@@ -11,7 +11,8 @@ acordes.html    Acordes por niveles (con sonido, «lo domino» y vídeos)
 rasgueos.html   Rasgueos y arpegios con metrónomo
 canciones.html  Canciones de práctica, modo práctica y canciones propias (guitarra o ukelele)
 ukelele.html    Ukelele: afinación, acordes de 4 cuerdas, canciones y vídeos
-piano.html      Piano: teclado, canciones con notas de colores, dedos, letra y nombre de cada nota. Al imprimir sale una ficha A4 (js/ficha-piano.js)
+piano.html      Piano: teclado, canciones con notas de colores, dedos, letra y nombre de cada nota. Al imprimir sale una ficha A4 (js/ficha-piano.js).
+                También cómo poner las manos (#manos) y acordes con sus dedos (#acordes)
 circo.html      Circo: resumen de disciplinas y qué es el siteswap
 bolas.html, mazas.html, aros.html, contact.html, monociclo.html
                 Trucos por niveles con pasos, animación (siteswap), dominio de 0 a 10 y vídeos
@@ -30,6 +31,7 @@ data/           Contenido que puedes editar con el Bloc de notas:
   videos.js     Vídeos fijos de YouTube
   plan.js       Plan de práctica de guitarra
   piano.js      Canciones de piano (arriba explica cómo añadir una)
+  piano-acordes.js  Acordes de piano, inversiones y ruedas para practicar
   circo.js      Disciplinas de circo, niveles y trucos
 img/            Logo, ilustraciones e iconos (SVG)
 ```

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800;900&family=Noto+Music&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css?v=202612292154">
+  <link rel="stylesheet" href="css/estilos.css?v=202701012134">
   <style>@page { size: A4 portrait; margin: 0; }</style>
 </head>
 <body data-pagina="piano">
@@ -38,6 +38,14 @@
     </section>
 
     <div id="vista-lista">
+      <nav class="pestanas pestanas-piano" id="pestanas-piano" aria-label="Apartados de piano">
+        <a class="pestana" href="#canciones">🎵 Canciones</a>
+        <a class="pestana" href="#manos">✋ Las manos</a>
+        <a class="pestana" href="#acordes">🎹 Acordes</a>
+      </nav>
+      <div id="panel-manos" hidden></div>
+      <div id="panel-acordes" hidden></div>
+      <div id="panel-canciones">
       <section class="seccion tarjeta">
         <h2>Cómo se lee</h2>
         <ul class="consejos-lista">
@@ -52,6 +60,7 @@
         <div class="pestanas" id="filtro" role="group" aria-label="Tipo de canción" style="margin:.6rem 0 0"></div>
         <div id="lista"></div>
       </section>
+      </div>
     </div>
 
     <div id="vista-cancion" hidden style="margin-top:1.4rem">
@@ -66,21 +75,23 @@
   </main>
   <div id="ficha" aria-hidden="true"></div>
 
-  <script src="data/acordes.js?v=202612292154"></script>
-  <script src="data/rasgueos.js?v=202612292154"></script>
-  <script src="data/canciones.js?v=202612292154"></script>
-  <script src="data/videos.js?v=202612292154"></script>
-  <script src="data/plan.js?v=202612292154"></script>
-  <script src="data/ukelele.js?v=202612292154"></script>
-  <script src="data/circo.js?v=202612292154"></script>
-  <script src="data/piano.js?v=202612292154"></script>
-  <script src="js/diagrama.js?v=202612292154"></script>
-  <script src="js/audio.js?v=202612292154"></script>
-  <script src="js/ritmo.js?v=202612292154"></script>
-  <script src="js/malabares.js?v=202612292154"></script>
-  <script src="js/comun.js?v=202612292154"></script>
-  <script src="js/partitura.js?v=202612292154"></script>
-  <script src="js/ficha-piano.js?v=202612292154"></script>
-  <script src="js/piano.js?v=202612292154"></script>
+  <script src="data/acordes.js?v=202701012134"></script>
+  <script src="data/rasgueos.js?v=202701012134"></script>
+  <script src="data/canciones.js?v=202701012134"></script>
+  <script src="data/videos.js?v=202701012134"></script>
+  <script src="data/plan.js?v=202701012134"></script>
+  <script src="data/ukelele.js?v=202701012134"></script>
+  <script src="data/circo.js?v=202701012134"></script>
+  <script src="data/piano.js?v=202701012134"></script>
+  <script src="data/piano-acordes.js?v=202701012134"></script>
+  <script src="js/diagrama.js?v=202701012134"></script>
+  <script src="js/audio.js?v=202701012134"></script>
+  <script src="js/ritmo.js?v=202701012134"></script>
+  <script src="js/malabares.js?v=202701012134"></script>
+  <script src="js/comun.js?v=202701012134"></script>
+  <script src="js/partitura.js?v=202701012134"></script>
+  <script src="js/ficha-piano.js?v=202701012134"></script>
+  <script src="js/piano.js?v=202701012134"></script>
+  <script src="js/piano-acordes.js?v=202701012134"></script>
 </body>
 </html>

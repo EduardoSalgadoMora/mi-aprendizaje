@@ -64,14 +64,14 @@
   }
 
   // Nota de piano: varios armónicos que se apagan, los agudos antes
-  function tocarPiano(midi, duracion = 1) {
+  function tocarPiano(midi, duracion = 1, volumen = 1) {
     const c = contexto();
     const t = c.currentTime + 0.01, f = frecuencia(midi), cola = Math.max(0.5, duracion) + 0.5;
     [1, 0.45, 0.22, 0.1, 0.05].forEach((vol, k) => {
       const o = c.createOscillator(), g = c.createGain();
       o.frequency.value = f * (k + 1) * (1 + 0.0004 * k * k);
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.38 * vol, t + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.38 * vol * volumen, t + 0.006);
       g.gain.exponentialRampToValueAtTime(0.0001, t + cola / (1 + k * 0.35));
       o.connect(g).connect(salida);
       o.start(t); o.stop(t + cola + 0.05);

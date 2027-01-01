@@ -766,3 +766,32 @@ details > summary.btn::-webkit-details-marker { display: none; }
 }
 /* Teclado alargado de las canciones muy agudas */
 .teclado.largo .tecla.blanca b { font-size: clamp(.5rem, 1.35vw, .85rem); }
+
+/* ---------- Piano: las manos y los acordes ---------- */
+.pestanas-piano { margin: 0 0 1.4rem; }
+.pestanas-piano a { text-decoration: none; }
+.mini-teclado, .dibujo-manos, .perfil-mano { display: block; width: 100%; height: auto; }
+.mini-teclado text { font: 900 16px var(--f-texto); text-anchor: middle; }
+.dibujo-manos { max-width: 640px; margin: 0 auto 1rem; }
+.dibujo-manos text { font-family: var(--f-texto); font-weight: 900; text-anchor: middle; }
+.acorde-piano .mini-teclado { margin: .5rem 0 .6rem; }
+.acorde-piano .notas-usadas { justify-content: center; }
+.perfiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 1rem 2rem; margin-bottom: 1rem; }
+.perfiles figure { margin: 0; }
+.perfil-mano { max-width: 300px; }
+.fila-escala { display: flex; flex-wrap: wrap; align-items: end; gap: .4rem 1rem; }
+.fila-escala > b { min-width: 5.2rem; }
+.fila-escala .notas-usadas { gap: .3rem; flex-wrap: nowrap; }
+.fila-escala span { display: grid; justify-items: center; gap: .2rem; min-width: 2.05rem; }
+.fila-escala em { font-style: normal; font-weight: 900; width: 1.7rem; line-height: 1.5rem; text-align: center; border: 2px solid transparent; border-radius: 50%; color: #2d3f9e; }
+.fila-escala .paso em { border-color: #2d3f9e; }
+.pie-escala { margin: .4rem 0 1.2rem; color: var(--suave); }
+.rueda { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding: .8rem 0; border-top: 1px solid var(--borde); }
+.rueda > b { flex: 1 1 10rem; }
+.rueda > div { display: flex; gap: .4rem; }
+.paso-rueda { font: 800 1.05rem var(--f-texto); min-width: 3rem; min-height: 44px; border: 2px solid var(--borde); border-radius: 10px; background: var(--papel); color: var(--tinta); cursor: pointer; }
+.paso-rueda.on { background: var(--ambar); border-color: var(--ambar); }
+.acorde-piano .mini-teclado { max-width: 220px; margin-inline: auto; }
+.dos-manos { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.dos-manos .mini-teclado { max-width: 340px; }
+@media (max-width: 600px) { .pestanas-piano { gap: .35rem; } .pestanas-piano .pestana { padding: .45rem .65rem; font-size: .88rem; } .acorde-piano { padding-inline: .5rem; } }
